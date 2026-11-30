@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode, useMemo, useEffect, useCallback, useRef } from 'react';
-import { db } from '../lib/firebase';
+import { db, auth } from '../lib/firebase';
 import { collection, doc, onSnapshot, setDoc, deleteDoc, writeBatch, getDocs, getDoc, type WriteBatch } from 'firebase/firestore';
 import { buildFullSystemBackup, type FullSystemBackup, type BackupSummary } from '../utils/backup';
 
@@ -12,14 +12,47 @@ enum OperationType {
   WRITE = 'write',
 }
 
+interface FirestoreErrorInfo {
+  error: string;
+  operationType: OperationType;
+  path: string | null;
+  authInfo: {
+    userId?: string | null;
+    email?: string | null;
+    emailVerified?: boolean | null;
+    isAnonymous?: boolean | null;
+    tenantId?: string | null;
+    providerInfo?: {
+      providerId?: string | null;
+      email?: string | null;
+    }[];
+  };
+}
+
 // Ensure no stale quota lockout key is present
 try {
   localStorage.removeItem('firestore_quota_exhausted_until');
 } catch {}
 
 function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null) {
-  const errStr = error instanceof Error ? error.message : String(error);
-  console.warn(`[Firestore ${operationType} on ${path}]`, errStr);
+  const errInfo: FirestoreErrorInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: auth.currentUser?.uid ?? null,
+      email: auth.currentUser?.email ?? null,
+      emailVerified: auth.currentUser?.emailVerified ?? null,
+      isAnonymous: auth.currentUser?.isAnonymous ?? null,
+      tenantId: auth.currentUser?.tenantId ?? null,
+      providerInfo:
+        auth.currentUser?.providerData?.map((provider) => ({
+          providerId: provider.providerId,
+          email: provider.email,
+        })) || [],
+    },
+    operationType,
+    path,
+  };
+  console.error('Firestore Error: ', JSON.stringify(errInfo));
 }
 
 // Background Firestore writer with instantaneous local reactivity
@@ -193,6 +226,15 @@ type AppDataContextType = {
     cloudError?: string;
     counts: BackupSummary;
   }>;
+  resetAllSystemData: (options?: {
+    resetCategories?: boolean;
+    resetProfile?: boolean;
+  }) => Promise<{
+    success: boolean;
+    cloudSynced: boolean;
+    deletedCloudDocs: number;
+    cloudError?: string;
+  }>;
 };
 
 const AppDataContext = createContext<AppDataContextType | undefined>(undefined);
@@ -246,12 +288,15 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       name: 'Doctor Tools',
       phone: '',
       address: 'القاهرة، مصر',
-      description: 'نظام إدارة العيادات والمستلزمات الطبية المتكامل',
+      description: 'نظام متكامل لإدارة قطع غيار السيارات والعدد والأدوات',
       logo: '/logo.png'
     });
     // Remove hardcoded placeholder phone if user hasn't set their own
     if (stored.phone === '01000000000') {
       stored.phone = '';
+    }
+    if (!stored.description || stored.description === 'نظام إدارة العيادات والمستلزمات الطبية المتكامل') {
+      stored.description = 'نظام متكامل لإدارة قطع غيار السيارات والعدد والأدوات';
     }
     if (!stored.logo) {
       stored.logo = '/logo.png';
@@ -424,6 +469,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
         setLastSyncTime(new Date());
         if (docSnap.exists()) {
           const prof = docSnap.data() as BusinessProfile;
+          if (!prof.description || prof.description === 'نظام إدارة العيادات والمستلزمات الطبية المتكامل') {
+            prof.description = 'نظام متكامل لإدارة قطع غيار السيارات والعدد والأدوات';
+          }
           setBusinessProfile(prof);
           saveStorageDebounced('doctor_tools_profile', prof, 0);
         }
@@ -1183,7 +1231,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       name: profile.name || 'Doctor Tools',
       phone: profile.phone || '01000000000',
       address: profile.address || 'القاهرة، مصر',
-      description: profile.description || 'نظام إدارة العيادات والمستلزمات الطبية المتكامل',
+      description: profile.description || 'نظام متكامل لإدارة قطع غيار السيارات والعدد والأدوات',
       logo: profile.logo || null,
       ownerId: uid,
       createdAt: businessProfile.createdAt || profile.createdAt || Date.now(),
@@ -1558,6 +1606,128 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     [businessProfile, categoriesDocs, customers, inventory, invoices, notifications, purchases, suppliers, uid]
   );
 
+  const resetAllSystemData = useCallback(
+    async (options?: { resetCategories?: boolean; resetProfile?: boolean }) => {
+      const shouldResetCategories = Boolean(options?.resetCategories);
+      const shouldResetProfile = Boolean(options?.resetProfile);
+
+      isRestoringRef.current = true;
+      setSyncStatus('syncing');
+
+      const defaultProfile: BusinessProfile = {
+        name: 'Doctor Tools',
+        phone: '',
+        address: 'القاهرة، مصر',
+        description: 'نظام متكامل لإدارة قطع غيار السيارات والعدد والأدوات',
+        logo: '/logo.png',
+      };
+
+      // 1. Clear React state immediately
+      setInventory([]);
+      setCustomers([]);
+      setSuppliers([]);
+      setInvoices([]);
+      setPurchases([]);
+      setNotifications([]);
+      if (shouldResetCategories) {
+        setCategoriesDocs([]);
+        setCategories([]);
+      }
+      if (shouldResetProfile) {
+        setBusinessProfile(defaultProfile);
+      }
+
+      // 2. Clear localStorage immediately so syncNow never re-uploads deleted items
+      try {
+        localStorage.setItem('doctor_tools_inventory', JSON.stringify([]));
+        localStorage.setItem('doctor_tools_customers', JSON.stringify([]));
+        localStorage.setItem('doctor_tools_suppliers', JSON.stringify([]));
+        localStorage.setItem('doctor_tools_invoices', JSON.stringify([]));
+        localStorage.setItem('doctor_tools_purchases', JSON.stringify([]));
+        localStorage.setItem('doctor_tools_notifications', JSON.stringify([]));
+        if (shouldResetCategories) {
+          localStorage.setItem('doctor_tools_categories_docs', JSON.stringify([]));
+          localStorage.setItem('doctor_tools_categories', JSON.stringify([]));
+        }
+        if (shouldResetProfile) {
+          localStorage.setItem('doctor_tools_profile', JSON.stringify(defaultProfile));
+        }
+      } catch (e) {
+        console.warn('LocalStorage reset warning:', e);
+      }
+
+      // 3. Delete all documents from Firestore subcollections in chunked batches
+      let cloudSynced = false;
+      let deletedCloudDocs = 0;
+      let cloudError: string | undefined;
+
+      try {
+        const subcollectionsToClear = [
+          'inventory',
+          'customers',
+          'suppliers',
+          'invoices',
+          'purchases',
+          'notifications',
+          ...(shouldResetCategories ? ['categories'] : []),
+        ];
+
+        const deleteOps: Array<(batch: WriteBatch) => void> = [];
+        for (const colName of subcollectionsToClear) {
+          const snap = await getDocs(collection(db, 'users', uid, colName));
+          snap.docs.forEach((d) => {
+            deleteOps.push((batch) => batch.delete(d.ref));
+          });
+        }
+
+        const CHUNK_SIZE = 400;
+        for (let i = 0; i < deleteOps.length; i += CHUNK_SIZE) {
+          const batch = writeBatch(db);
+          deleteOps.slice(i, i + CHUNK_SIZE).forEach((fn) => fn(batch));
+          await batch.commit();
+        }
+        deletedCloudDocs = deleteOps.length;
+
+        if (shouldResetProfile) {
+          const now = Date.now();
+          const profileRef = doc(db, 'users', uid, 'profile', 'businessProfile');
+          const existingProfileSnap = await getDoc(profileRef);
+          const profileCreatedAt = existingProfileSnap.exists()
+            ? (existingProfileSnap.data().createdAt as number) || now
+            : now;
+          await setDoc(profileRef, {
+            ownerId: uid,
+            name: defaultProfile.name,
+            phone: '01000000000',
+            address: defaultProfile.address,
+            description: defaultProfile.description || '',
+            logo: defaultProfile.logo,
+            createdAt: profileCreatedAt,
+            updatedAt: now,
+          });
+        }
+
+        cloudSynced = true;
+        setSyncStatus('synced');
+        setLastSyncTime(new Date());
+      } catch (err) {
+        cloudError = err instanceof Error ? err.message : String(err);
+        handleFirestoreError(err, OperationType.DELETE, `users/${uid}/*`);
+        setSyncStatus('error');
+      } finally {
+        isRestoringRef.current = false;
+      }
+
+      return {
+        success: true,
+        cloudSynced,
+        deletedCloudDocs,
+        cloudError,
+      };
+    },
+    [uid]
+  );
+
   const contextValue = useMemo(() => ({
     inventory,
     categories,
@@ -1591,7 +1761,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     markAllNotificationsRead,
     updateBusinessProfile,
     exportFullBackup,
-    restoreFullBackup
+    restoreFullBackup,
+    resetAllSystemData
   }), [
     inventory,
     categories,
@@ -1624,7 +1795,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     markAllNotificationsRead,
     updateBusinessProfile,
     exportFullBackup,
-    restoreFullBackup
+    restoreFullBackup,
+    resetAllSystemData
   ]);
 
   return (

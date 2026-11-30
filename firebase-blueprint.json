@@ -9,6 +9,7 @@
         "name": { "type": "string" },
         "phone": { "type": "string" },
         "address": { "type": "string" },
+        "description": { "type": "string", "description": "Short business description" },
         "logo": { "type": "string", "description": "URL or base64 of logo" },
         "createdAt": { "type": "number", "description": "Creation timestamp" },
         "updatedAt": { "type": "number", "description": "Update timestamp" }

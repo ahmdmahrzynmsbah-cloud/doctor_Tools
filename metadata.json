@@ -1,6 +1,6 @@
 {
   "name": "Remix Remix: Doctor Tools",
-  "description": "نظام متكامل لإدارة العيادات والمستلزمات الطبية والفواتير والمخزون",
+  "description": "نظام متكامل لإدارة قطع غيار السيارات والعدد والأدوات والمخزون والفواتير",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

@@ -9,14 +9,14 @@ export default function Layout() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <div className="flex h-screen bg-[#F0F4F8] print:bg-white text-[#1E293B] font-sans overflow-hidden print:overflow-visible print:h-auto print:block" dir="rtl">
+    <div className="flex h-screen bg-[#F5F8FF] dark:bg-[#090712] print:bg-white text-[#0A041A] dark:text-[#F4F7FF] font-sans overflow-hidden print:overflow-visible print:h-auto print:block transition-colors duration-200" dir="rtl">
       {/* System Update Announcement Popup */}
       <SystemUpdateModal />
 
       {/* Mobile overlay */}
       {isMobileMenuOpen && (
         <div 
-          className="fixed inset-0 bg-[#0F172A]/50 z-40 md:hidden backdrop-blur-sm transition-opacity"
+          className="fixed inset-0 bg-[#0A041A]/60 z-40 md:hidden backdrop-blur-sm transition-opacity"
           onClick={() => setIsMobileMenuOpen(false)}
         />
       )}

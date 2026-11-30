@@ -1,12 +1,12 @@
 {
-  "projectId": "pos1-d562e",
-  "appId": "1:607061495520:web:86e73b21063ba9c494ca85",
-  "apiKey": "AIzaSyCmeCCutt5Q9NLuILm8i_XtM1QCSV4_aUo",
-  "authDomain": "pos1-d562e.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-remixremixdoctor-24cbf59f-d640-449f-af24-360e249cb503",
-  "storageBucket": "pos1-d562e.firebasestorage.app",
-  "messagingSenderId": "607061495520",
+  "projectId": "igneous-display-kq7xb",
+  "appId": "1:935098819558:web:d2e7fd0c2fcfdc5380ac27",
+  "apiKey": "AIzaSyCR7GqQsiCnXwcRTBh5HipL6fsBQ17lZ3M",
+  "authDomain": "igneous-display-kq7xb.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-doc4-06d9751c-3682-4a52-b4cc-073ffc2e064b",
+  "storageBucket": "igneous-display-kq7xb.firebasestorage.app",
+  "messagingSenderId": "935098819558",
   "measurementId": "",
-  "oAuthClientId": "607061495520-5862d0gunqmcu46pnegk50puijkuvim7.apps.googleusercontent.com",
+  "oAuthClientId": "935098819558-kuds7iqj5d2tlhkoaojdcchkvgue7chk.apps.googleusercontent.com",
   "recaptchaSiteKey": ""
 }

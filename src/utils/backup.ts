@@ -429,7 +429,7 @@ export function parseAndValidateBackup(rawText: string): ParsedBackupResult {
     name: safeString(rawProf.name, 'Doctor Tools', 100),
     phone: safeOptionalString(rawProf.phone, '', 50),
     address: safeString(rawProf.address, 'القاهرة، مصر', 200),
-    description: safeOptionalString(rawProf.description, 'نظام إدارة العيادات والمستلزمات الطبية المتكامل', 500),
+    description: safeOptionalString(rawProf.description, 'نظام متكامل لإدارة قطع غيار السيارات والعدد والأدوات', 500),
     logo:
       typeof rawProf.logo === 'string' && rawProf.logo.length > 0 && rawProf.logo.length <= 10_000_000
         ? rawProf.logo

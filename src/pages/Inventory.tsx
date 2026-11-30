@@ -197,11 +197,11 @@ export default function Inventory() {
   return (
     <div className="space-y-6">
       {/* Category Bar */}
-      <div className="flex items-center justify-between gap-2 bg-white p-2.5 sm:p-3.5 rounded-xl shadow-xs border border-[#E2E8F0] overflow-hidden">
+      <div className="flex items-center justify-between gap-2 bg-white dark:bg-[#110E1E] p-2.5 sm:p-3.5 rounded-2xl border border-[#E1EAF8] dark:border-[#25203B] shadow-sm overflow-hidden">
         <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-0.5 max-w-[calc(100%-115px)] sm:max-w-none">
           <button
             onClick={() => setSelectedCategory('الكل')}
-            className={`px-3.5 sm:px-4 py-1.5 rounded-full font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap ${selectedCategory === 'الكل' ? 'bg-[#1E293B] text-white shadow-xs' : 'bg-[#F8FAFC] text-[#475569] hover:bg-[#F1F5F9] border border-[#E2E8F0]'}`}
+            className={`px-3.5 sm:px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap border ${selectedCategory === 'الكل' ? 'bg-[#0A041A] dark:bg-[#5496FA] text-white border-[#0A041A] dark:border-[#5496FA] shadow-xs' : 'bg-[#F5F8FF] dark:bg-[#181429] text-[#47516B] dark:text-[#A1ABCA] hover:bg-[#EEF4FE] dark:hover:bg-[#201B36] border-[#E1EAF8] dark:border-[#2E284A]'}`}
           >
             الكل
           </button>
@@ -209,7 +209,7 @@ export default function Inventory() {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 sm:px-4 py-1.5 rounded-full font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap ${selectedCategory === cat ? 'bg-[#1E293B] text-white shadow-xs' : 'bg-[#F8FAFC] text-[#475569] hover:bg-[#F1F5F9] border border-[#E2E8F0]'}`}
+              className={`px-3.5 sm:px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap border ${selectedCategory === cat ? 'bg-[#0A041A] dark:bg-[#5496FA] text-white border-[#0A041A] dark:border-[#5496FA] shadow-xs' : 'bg-[#F5F8FF] dark:bg-[#181429] text-[#47516B] dark:text-[#A1ABCA] hover:bg-[#EEF4FE] dark:hover:bg-[#201B36] border-[#E1EAF8] dark:border-[#2E284A]'}`}
             >
               {cat}
             </button>
@@ -218,9 +218,9 @@ export default function Inventory() {
         
         <button 
           onClick={() => setIsCategoryModalOpen(true)}
-          className="shrink-0 flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full font-bold text-xs sm:text-sm text-[#4F46E5] bg-[#EEF2FF] hover:bg-[#E0E7FF] transition-colors cursor-pointer border border-[#C7D2FE] whitespace-nowrap"
+          className="shrink-0 flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm text-[#0A041A] dark:text-[#5496FA] bg-[#EEF4FE] dark:bg-[#181429] hover:bg-[#D4E1F5] dark:hover:bg-[#201B36] transition-colors cursor-pointer border border-[#D4E1F5] dark:border-[#2E284A] whitespace-nowrap"
         >
-          <LayoutGrid className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+          <LayoutGrid className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#2E74E8] dark:text-[#5496FA]" />
           <span>إدارة الفئات</span>
         </button>
       </div>
@@ -229,59 +229,58 @@ export default function Inventory() {
       <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
         <button 
           onClick={openAdd}
-          className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#2180B2] px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-[#1A6B94] cursor-pointer shadow-xs border-none"
+          className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-[#5496FA] px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-[#3B82F6] cursor-pointer shadow-sm shadow-[#5496FA]/25 border-none"
         >
           <Plus className="h-4 w-4 sm:h-5 sm:w-5" />
           إضافة منتج جديد
         </button>
 
-        {/* Full-space Professional Search Field */}
-        <div className="relative flex-1 w-full bg-white rounded-xl shadow-xs border border-[#CBD5E1] focus-within:border-[#2180B2] focus-within:ring-2 focus-within:ring-[#2180B2]/20 transition-all flex items-center px-3 py-1.5 sm:py-2 gap-2">
-          <Search className="h-4 w-4 text-[#94A3B8] shrink-0" />
+        {/* Search Field */}
+        <div className="relative flex-1 w-full bg-white dark:bg-[#110E1E] rounded-xl border border-[#D4E1F5] dark:border-[#25203B] focus-within:border-[#5496FA] focus-within:ring-2 focus-within:ring-[#5496FA]/20 transition-all flex items-center px-3 py-1.5 sm:py-2 gap-2">
+          <Search className="h-4 w-4 text-[#78839E] dark:text-[#7781A3] shrink-0" />
           
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="flex-1 bg-transparent border-none py-1 text-xs sm:text-sm text-[#1E293B] placeholder:text-[#94A3B8] focus:outline-none min-w-0"
+            className="flex-1 bg-transparent border-none py-1 text-xs sm:text-sm text-[#0A041A] dark:text-[#F4F7FF] placeholder:text-[#78839E] dark:placeholder:text-[#7781A3] focus:outline-none min-w-0"
             placeholder="بحث بالاسم، الباركود، الماركة، أو مكان التخزين..."
           />
 
           {searchTerm && (
             <button
               onClick={() => setSearchTerm('')}
-              className="p-1 rounded-full text-[#94A3B8] hover:text-[#475569] hover:bg-[#F1F5F9] transition-colors cursor-pointer"
+              className="p-1 rounded-lg text-[#78839E] hover:text-[#0A041A] dark:hover:text-[#F4F7FF] hover:bg-[#F5F8FF] dark:hover:bg-[#181429] transition-colors cursor-pointer"
               title="مسح البحث"
             >
               <X className="w-3.5 h-3.5" />
             </button>
           )}
 
-          {/* Barcode Scanner Ready Status Indicator */}
-          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 bg-[#F0FDF4] text-[#16A34A] rounded-lg border border-[#BBF7D0] text-[11px] font-bold whitespace-nowrap shrink-0">
-            <span className="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse"></span>
-            <span>قارئ الباركود مستعد</span>
+          {/* Barcode Scanner Ready Badge */}
+          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 bg-[#EEF4FE] dark:bg-[#181429] text-[#0A041A] dark:text-[#5496FA] rounded-lg border border-[#D4E1F5] dark:border-[#2E284A] text-[11px] font-bold whitespace-nowrap shrink-0">
+            <ScanLine className="w-3.5 h-3.5 text-[#2E74E8] dark:text-[#5496FA]" />
+            <span>قارئ الباركود جاهز</span>
           </div>
 
           <div 
-            className="flex sm:hidden items-center gap-1 px-2 py-1 bg-[#F0FDF4] text-[#16A34A] rounded-lg border border-[#BBF7D0] text-[10px] font-bold whitespace-nowrap shrink-0"
-            title="قارئ الباركود مستعد وجاهز للاستخدام"
+            className="flex sm:hidden items-center gap-1 px-2 py-1 bg-[#EEF4FE] dark:bg-[#181429] text-[#2E74E8] dark:text-[#5496FA] rounded-lg border border-[#D4E1F5] dark:border-[#2E284A] text-[10px] font-bold whitespace-nowrap shrink-0"
+            title="قارئ الباركود جاهز للاستخدام"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] animate-pulse"></span>
             <ScanLine className="w-3.5 h-3.5" />
           </div>
         </div>
       </div>
 
       {/* Main Table & Mobile Cards */}
-      <div className="bg-white rounded-xl border border-[#E2E8F0] shadow-sm overflow-hidden flex flex-col relative pt-4">
+      <div className="bg-white dark:bg-[#110E1E] rounded-2xl border border-[#E1EAF8] dark:border-[#25203B] shadow-sm overflow-hidden flex flex-col relative pt-4">
         
         <div className="flex justify-between items-center px-4 sm:px-6 mb-4">
-           <div className="flex items-center gap-2 text-[#1E293B]">
-             <PackageOpen className="w-5 h-5 sm:w-6 sm:h-6 text-[#2180B2]" />
-             <h3 className="font-bold text-base sm:text-lg">سجل المنتجات الفعلي بالمستودع</h3>
+           <div className="flex items-center gap-2 text-[#0A041A] dark:text-[#F4F7FF]">
+             <PackageOpen className="w-5 h-5 sm:w-6 sm:h-6 text-[#2E74E8] dark:text-[#5496FA]" />
+             <h3 className="font-extrabold text-base sm:text-lg">سجل المنتجات الفعلي بالمستودع</h3>
            </div>
-           <div className="px-3 py-1 sm:px-4 sm:py-1.5 bg-[#F1F5F9] rounded-full text-xs sm:text-sm font-bold text-[#475569]">
+           <div className="px-3 py-1 sm:px-4 sm:py-1.5 bg-[#EEF4FE] dark:bg-[#181429] border border-[#D4E1F5] dark:border-[#2E284A] rounded-lg text-xs sm:text-sm font-bold text-[#0A041A] dark:text-[#F4F7FF] tabular-nums">
              متاح: {filteredInventory.length} قطعة
            </div>
         </div>
@@ -289,7 +288,7 @@ export default function Inventory() {
         {/* Mobile View: Product Cards */}
         <div className="block md:hidden px-3 pb-4 space-y-3">
           {filteredInventory.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-12 text-[#94A3B8] text-center">
+            <div className="flex flex-col items-center justify-center py-12 text-[#78839E] dark:text-[#A1ABCA] text-center">
               <PackageOpen className="w-12 h-12 mb-3 opacity-20" />
               <p className="font-bold">لا توجد منتجات مطابقة للبحث</p>
             </div>
@@ -297,36 +296,36 @@ export default function Inventory() {
             filteredInventory.map((item) => (
               <div 
                 key={item.id}
-                className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 space-y-3 transition-shadow hover:shadow-sm"
+                className="bg-[#F5F8FF] dark:bg-[#181429] border border-[#E1EAF8] dark:border-[#25203B] rounded-xl p-4 space-y-3 transition-shadow"
               >
                 <div className="flex justify-between items-start gap-2">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-mono text-xs font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">
+                      <span className="font-mono text-xs font-bold text-[#47516B] dark:text-[#A1ABCA] bg-white dark:bg-[#110E1E] px-2 py-0.5 rounded border border-[#E1EAF8] dark:border-[#2E284A] tabular-nums">
                         {item.code}
                       </span>
-                      <span className="px-2 py-0.5 bg-[#EEF2FF] text-[#4F46E5] text-[11px] font-bold rounded border border-[#C7D2FE]">
+                      <span className="px-2 py-0.5 bg-[#EEF4FE] dark:bg-[#110E1E] text-[#2E74E8] dark:text-[#5496FA] text-[11px] font-bold rounded border border-[#D4E1F5] dark:border-[#2E284A]">
                         {item.category}
                       </span>
                     </div>
-                    <h4 className="font-bold text-[#1E293B] text-base mt-1.5 leading-snug break-words">
+                    <h4 className="font-bold text-[#0A041A] dark:text-[#F4F7FF] text-base mt-1.5 leading-snug break-words">
                       {item.name}
                     </h4>
                     {item.brand && (
-                      <p className="text-xs text-[#64748B] mt-0.5">الماركة: {item.brand}</p>
+                      <p className="text-xs text-[#47516B] dark:text-[#A1ABCA] mt-0.5">الماركة: {item.brand}</p>
                     )}
                     {item.compatibleCars && (
-                      <p className="text-xs text-[#64748B] mt-0.5">التوافق: {item.compatibleCars}</p>
+                      <p className="text-xs text-[#47516B] dark:text-[#A1ABCA] mt-0.5">التوافق: {item.compatibleCars}</p>
                     )}
                   </div>
 
                   <div className="text-left shrink-0">
-                    <span className={`inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs font-black ${item.quantity > 5 ? 'bg-emerald-100 text-emerald-800' : item.quantity > 0 ? 'bg-amber-100 text-amber-800' : 'bg-red-100 text-red-800'}`}>
+                    <span className={`inline-flex items-center justify-center px-2.5 py-1 rounded-lg text-xs font-extrabold tabular-nums ${item.quantity > 5 ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' : item.quantity > 0 ? 'bg-[#FAB55A]/20 text-[#0A041A] dark:text-[#FAB55A]' : 'bg-red-500/10 text-[#DC2626] dark:text-red-400'}`}>
                       {item.quantity} قطعة
                     </span>
                     {item.storageLocation && (
-                      <div className="flex items-center gap-1 text-[11px] text-[#64748B] mt-1 justify-end font-medium">
-                        <MapPin className="w-3 h-3 text-[#94A3B8]" />
+                      <div className="flex items-center gap-1 text-[11px] text-[#47516B] dark:text-[#A1ABCA] mt-1 justify-end font-medium">
+                        <MapPin className="w-3 h-3 text-[#78839E]" />
                         <span>{item.storageLocation}</span>
                       </div>
                     )}
@@ -334,32 +333,32 @@ export default function Inventory() {
                 </div>
 
                 {/* Price tags */}
-                <div className="grid grid-cols-2 gap-2 bg-white p-2.5 rounded-lg border border-[#E2E8F0] text-xs">
+                <div className="grid grid-cols-2 gap-2 bg-white dark:bg-[#110E1E] p-2.5 rounded-lg border border-[#E1EAF8] dark:border-[#25203B] text-xs">
                   <div>
-                    <span className="text-[#94A3B8] block text-[10px] font-medium">سعر الشراء:</span>
-                    <span className="font-bold text-slate-700 font-mono">{item.purchasePrice} ج.م</span>
+                    <span className="text-[#78839E] dark:text-[#A1ABCA] block text-[10px] font-medium">سعر الشراء:</span>
+                    <span className="font-bold text-[#0A041A] dark:text-[#F4F7FF] tabular-nums">{item.purchasePrice} ج.م</span>
                   </div>
                   <div className="text-left">
-                    <span className="text-[#16A34A] block text-[10px] font-medium">سعر البيع:</span>
-                    <span className="font-bold text-[#16A34A] font-mono text-sm">{item.sellPrice} ج.م</span>
+                    <span className="text-[#2E74E8] dark:text-[#5496FA] block text-[10px] font-medium">سعر البيع:</span>
+                    <span className="font-extrabold text-[#2E74E8] dark:text-[#5496FA] tabular-nums text-sm">{item.sellPrice} ج.م</span>
                   </div>
                 </div>
 
                 {/* Card Actions */}
-                <div className="flex items-center justify-between pt-1 border-t border-[#E2E8F0]/70">
+                <div className="flex items-center justify-between pt-1 border-t border-[#E1EAF8] dark:border-[#25203B]">
                   <div className="flex items-center gap-2">
                     <button 
                       onClick={() => setViewingItem(item)}
-                      className="px-3 py-1.5 bg-white border border-[#E2E8F0] text-slate-700 rounded-lg text-xs font-bold hover:bg-slate-50 flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 bg-white dark:bg-[#110E1E] border border-[#E1EAF8] dark:border-[#2E284A] text-[#0A041A] dark:text-[#F4F7FF] rounded-lg text-xs font-bold hover:bg-[#EEF4FE] dark:hover:bg-[#201B36] flex items-center gap-1 cursor-pointer"
                     >
-                      <Eye className="w-3.5 h-3.5 text-[#2180B2]" />
+                      <Eye className="w-3.5 h-3.5 text-[#2E74E8] dark:text-[#5496FA]" />
                       <span>عرض</span>
                     </button>
                     <button 
                       onClick={() => setPrintingBarcodeItem(item)}
-                      className="px-3 py-1.5 bg-white border border-[#E2E8F0] text-slate-700 rounded-lg text-xs font-bold hover:bg-slate-50 flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 bg-white dark:bg-[#110E1E] border border-[#E1EAF8] dark:border-[#2E284A] text-[#0A041A] dark:text-[#F4F7FF] rounded-lg text-xs font-bold hover:bg-[#EEF4FE] dark:hover:bg-[#201B36] flex items-center gap-1 cursor-pointer"
                     >
-                      <Printer className="w-3.5 h-3.5 text-[#2180B2]" />
+                      <Printer className="w-3.5 h-3.5 text-[#2E74E8] dark:text-[#5496FA]" />
                       <span>باركود</span>
                     </button>
                   </div>
@@ -367,14 +366,14 @@ export default function Inventory() {
                   <div className="flex items-center gap-2">
                     <button 
                       onClick={() => openEdit(item)}
-                      className="px-3 py-1.5 bg-blue-50 border border-blue-200 text-[#2180B2] rounded-lg text-xs font-bold hover:bg-blue-100 flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 bg-[#EEF4FE] dark:bg-[#110E1E] border border-[#D4E1F5] dark:border-[#2E284A] text-[#2E74E8] dark:text-[#5496FA] rounded-lg text-xs font-bold hover:bg-[#5496FA] hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
                     >
                       <Edit className="w-3.5 h-3.5" />
                       <span>تعديل</span>
                     </button>
                     <button 
                       onClick={() => setItemToDelete(item)}
-                      className="p-1.5 bg-red-50 border border-red-200 text-red-600 rounded-lg hover:bg-red-100 transition-colors cursor-pointer"
+                      className="p-1.5 bg-red-500/10 border border-red-500/20 text-[#DC2626] dark:text-red-400 rounded-lg hover:bg-red-500/20 transition-colors cursor-pointer"
                       title="حذف"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -389,7 +388,7 @@ export default function Inventory() {
         {/* Desktop View: Full Table */}
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-right text-sm">
-            <thead className="text-[#475569] border-y border-[#E2E8F0] bg-white text-xs font-bold whitespace-nowrap tracking-wider">
+            <thead className="text-[#47516B] dark:text-[#A1ABCA] border-y border-[#E1EAF8] dark:border-[#25203B] bg-[#EEF4FE]/70 dark:bg-[#181429] text-xs font-bold whitespace-nowrap tracking-wider">
               <tr>
                 <th className="px-6 py-4">الباركود</th>
                 <th className="px-6 py-4">اسم القطعة<br/>والماركة</th>
@@ -401,11 +400,11 @@ export default function Inventory() {
                 <th className="px-6 py-4 text-center">خيارات</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0]">
+            <tbody className="divide-y divide-[#E1EAF8] dark:divide-[#25203B]">
               {filteredInventory.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="px-6 py-12 text-center">
-                    <div className="flex flex-col items-center justify-center text-[#94A3B8]">
+                    <div className="flex flex-col items-center justify-center text-[#78839E] dark:text-[#A1ABCA]">
                       <PackageOpen className="w-12 h-12 mb-3 opacity-20" />
                       <p className="font-bold">لا توجد منتجات مطابقة للبحث</p>
                     </div>
@@ -413,39 +412,39 @@ export default function Inventory() {
                 </tr>
               ) : (
                 filteredInventory.map((item) => (
-                  <tr key={item.id} className="hover:bg-[#F8FAFC]">
-                    <td className="px-6 py-4 font-mono font-bold text-[#1E293B]">{item.code}</td>
+                  <tr key={item.id} className="hover:bg-[#F5F8FF]/70 dark:hover:bg-[#181429]/70 transition-colors">
+                    <td className="px-6 py-4 font-mono font-bold text-[#0A041A] dark:text-[#F4F7FF] tabular-nums">{item.code}</td>
                     <td className="px-6 py-4">
-                      <p className="font-bold text-[#1E293B] text-base">{item.name}</p>
-                      <p className="text-sm text-[#94A3B8]">{item.brand}</p>
+                      <p className="font-bold text-[#0A041A] dark:text-[#F4F7FF] text-base">{item.name}</p>
+                      <p className="text-sm text-[#78839E] dark:text-[#A1ABCA]">{item.brand}</p>
                     </td>
-                    <td className="px-6 py-4 font-bold text-[#475569]">{item.compatibleCars}</td>
+                    <td className="px-6 py-4 font-bold text-[#47516B] dark:text-[#A1ABCA]">{item.compatibleCars}</td>
                     <td className="px-6 py-4 text-center">
-                      <span className="px-3 py-1 bg-[#EEF2FF] text-[#4F46E5] text-xs font-bold rounded-lg border border-[#C7D2FE]">
+                      <span className="px-3 py-1 bg-[#EEF4FE] dark:bg-[#181429] text-[#2E74E8] dark:text-[#5496FA] text-xs font-bold rounded-lg border border-[#D4E1F5] dark:border-[#2E284A]">
                         {item.category}
                       </span>
                     </td>
                     <td className="px-6 py-4 text-center">
-                      <div className="flex flex-col items-center justify-center text-[#94A3B8]">
-                        <MapPin className="w-4 h-4 mb-1" />
+                      <div className="flex flex-col items-center justify-center text-[#78839E] dark:text-[#A1ABCA]">
+                        <MapPin className="w-4 h-4 mb-1 text-[#2E74E8] dark:text-[#5496FA]" />
                         <span className="text-xs font-bold">{item.storageLocation || 'غير محدد'}</span>
                       </div>
                     </td>
                     <td className="px-6 py-4 text-center">
-                      <span className={`text-xl font-bold ${item.quantity > 0 ? 'text-[#1E293B]' : 'text-[#DC2626]'}`}>
+                      <span className={`text-xl font-extrabold tabular-nums ${item.quantity > 0 ? 'text-[#0A041A] dark:text-[#F4F7FF]' : 'text-[#DC2626] dark:text-red-400'}`}>
                         {item.quantity}
                       </span>
                     </td>
-                    <td className="px-6 py-4 font-bold text-xs whitespace-nowrap">
-                       <p className="text-[#94A3B8] flex justify-between gap-4"><span>شراء:</span> <span>{item.purchasePrice} <span className="text-[10px]">ج.م</span></span></p>
-                       <p className="text-[#16A34A] text-sm mt-1 flex justify-between gap-4"><span>بيع:</span> <span>{item.sellPrice} <span className="text-[10px]">ج.م</span></span></p>
+                    <td className="px-6 py-4 font-bold text-xs whitespace-nowrap tabular-nums">
+                       <p className="text-[#78839E] dark:text-[#A1ABCA] flex justify-between gap-4"><span>شراء:</span> <span>{item.purchasePrice} <span className="text-[10px]">ج.م</span></span></p>
+                       <p className="text-[#2E74E8] dark:text-[#5496FA] text-sm mt-1 flex justify-between gap-4"><span>بيع:</span> <span>{item.sellPrice} <span className="text-[10px]">ج.م</span></span></p>
                     </td>
                     <td className="px-6 py-4 text-center">
-                       <div className="flex justify-center items-center gap-3 text-[#94A3B8]">
-                         <button onClick={() => setViewingItem(item)} className="hover:text-[#2180B2] transition-colors cursor-pointer bg-transparent border-none" title="عرض"><Eye className="w-5 h-5"/></button>
-                         <button onClick={() => setPrintingBarcodeItem(item)} className="hover:text-[#2180B2] transition-colors cursor-pointer bg-transparent border-none" title="طباعة باركود"><Printer className="w-5 h-5"/></button>
-                         <button onClick={() => openEdit(item)} className="hover:text-[#2180B2] transition-colors cursor-pointer bg-transparent border-none" title="تعديل"><Edit className="w-5 h-5"/></button>
-                         <button onClick={() => setItemToDelete(item)} className="hover:text-[#DC2626] transition-colors cursor-pointer bg-transparent border-none" title="حذف الصنف"><Trash2 className="w-5 h-5"/></button>
+                       <div className="flex justify-center items-center gap-3 text-[#78839E] dark:text-[#A1ABCA]">
+                         <button onClick={() => setViewingItem(item)} className="hover:text-[#2E74E8] dark:hover:text-[#5496FA] transition-colors cursor-pointer bg-transparent border-none" title="عرض"><Eye className="w-5 h-5"/></button>
+                         <button onClick={() => setPrintingBarcodeItem(item)} className="hover:text-[#2E74E8] dark:hover:text-[#5496FA] transition-colors cursor-pointer bg-transparent border-none" title="طباعة باركود"><Printer className="w-5 h-5"/></button>
+                         <button onClick={() => openEdit(item)} className="hover:text-[#2E74E8] dark:hover:text-[#5496FA] transition-colors cursor-pointer bg-transparent border-none" title="تعديل"><Edit className="w-5 h-5"/></button>
+                         <button onClick={() => setItemToDelete(item)} className="hover:text-[#DC2626] dark:hover:text-red-400 transition-colors cursor-pointer bg-transparent border-none" title="حذف الصنف"><Trash2 className="w-5 h-5"/></button>
                        </div>
                     </td>
                   </tr>
@@ -457,69 +456,69 @@ export default function Inventory() {
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A2332]/50 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="px-6 py-4 border-b border-[#E2E8F0] flex justify-between items-center bg-[#F8FAFC]">
-              <h3 className="text-lg font-bold text-[#1E293B] flex items-center gap-2">
-                <PackageOpen className="w-5 h-5 text-[#2180B2]" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A041A]/65 backdrop-blur-sm p-4">
+          <div className="bg-white dark:bg-[#110E1E] border border-[#E1EAF8] dark:border-[#25203B] rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="px-6 py-4 border-b border-[#E1EAF8] dark:border-[#25203B] flex justify-between items-center bg-[#F5F8FF] dark:bg-[#181429]">
+              <h3 className="text-lg font-extrabold text-[#0A041A] dark:text-[#F4F7FF] flex items-center gap-2">
+                <PackageOpen className="w-5 h-5 text-[#2E74E8] dark:text-[#5496FA]" />
                 {editingItem ? 'تعديل الصنف' : 'إضافة منتج جديد للمستودع'}
               </h3>
-              <button onClick={() => setIsModalOpen(false)} className="text-[#94A3B8] hover:text-[#DC2626] transition-colors cursor-pointer bg-transparent border-none">
+              <button onClick={() => setIsModalOpen(false)} className="text-[#78839E] hover:text-[#DC2626] transition-colors cursor-pointer bg-transparent border-none">
                 <X className="w-6 h-6" />
               </button>
             </div>
             
             <form onSubmit={handleSubmit} className="p-6 overflow-y-auto space-y-5">
               {error && (
-                <div className="p-3 bg-red-50 text-red-600 rounded-lg text-sm font-bold border border-red-200">
+                <div className="p-3 bg-red-500/10 text-[#DC2626] dark:text-red-400 rounded-xl text-sm font-bold border border-red-500/20">
                   {error}
                 </div>
               )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div className="space-y-1">
-                  <label className="text-sm font-bold text-[#475569]">رمز الباركود / الكود</label>
-                  <input type="text" value={formData.code} onChange={e => setFormData({...formData, code: e.target.value})} className="w-full border border-[#E2E8F0] rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#2180B2] focus:outline-none bg-[#F8FAFC]" dir="ltr" />
+                <div className="space-y-1.5">
+                  <label className="text-sm font-bold text-[#47516B] dark:text-[#A1ABCA]">رمز الباركود / الكود</label>
+                  <input type="text" value={formData.code} onChange={e => setFormData({...formData, code: e.target.value})} className="w-full border border-[#D4E1F5] dark:border-[#2E284A] rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none bg-[#F5F8FF] dark:bg-[#181429] text-[#0A041A] dark:text-[#F4F7FF] tabular-nums" dir="ltr" />
                 </div>
-                <div className="space-y-1">
-                  <label className="text-sm font-bold text-[#475569]">الكمية الحالية</label>
+                <div className="space-y-1.5">
+                  <label className="text-sm font-bold text-[#47516B] dark:text-[#A1ABCA]">الكمية الحالية</label>
                   <input 
                     type="number" 
                     min="0" 
                     placeholder="0"
                     value={formData.quantity} 
                     onChange={e => setFormData({...formData, quantity: e.target.value === '' ? '' : Number(e.target.value)})} 
-                    className="w-full border border-[#E2E8F0] rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#2180B2] focus:outline-none" 
+                    className="w-full border border-[#D4E1F5] dark:border-[#2E284A] bg-white dark:bg-[#181429] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none tabular-nums" 
                   />
                 </div>
 
-                <div className="sm:col-span-2 space-y-1">
-                  <label className="text-sm font-bold text-[#475569]">اسم القطعة</label>
-                  <input type="text" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="w-full border border-[#E2E8F0] rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#2180B2] focus:outline-none" />
+                <div className="sm:col-span-2 space-y-1.5">
+                  <label className="text-sm font-bold text-[#47516B] dark:text-[#A1ABCA]">اسم القطعة</label>
+                  <input type="text" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} className="w-full border border-[#D4E1F5] dark:border-[#2E284A] bg-white dark:bg-[#181429] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none" />
                 </div>
                 
-                <div className="space-y-1">
-                  <label className="text-sm font-bold text-[#475569]">الماركة</label>
-                  <input type="text" value={formData.brand} onChange={e => setFormData({...formData, brand: e.target.value})} className="w-full border border-[#E2E8F0] rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#2180B2] focus:outline-none" />
+                <div className="space-y-1.5">
+                  <label className="text-sm font-bold text-[#47516B] dark:text-[#A1ABCA]">الماركة</label>
+                  <input type="text" value={formData.brand} onChange={e => setFormData({...formData, brand: e.target.value})} className="w-full border border-[#D4E1F5] dark:border-[#2E284A] bg-white dark:bg-[#181429] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none" />
                 </div>
-                <div className="space-y-1">
-                  <label className="text-sm font-bold text-[#475569]">السيارات المتوافقة</label>
-                  <input type="text" value={formData.compatibleCars} onChange={e => setFormData({...formData, compatibleCars: e.target.value})} className="w-full border border-[#E2E8F0] rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#2180B2] focus:outline-none" />
+                <div className="space-y-1.5">
+                  <label className="text-sm font-bold text-[#47516B] dark:text-[#A1ABCA]">السيارات المتوافقة</label>
+                  <input type="text" value={formData.compatibleCars} onChange={e => setFormData({...formData, compatibleCars: e.target.value})} className="w-full border border-[#D4E1F5] dark:border-[#2E284A] bg-white dark:bg-[#181429] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none" />
                 </div>
 
-                <div className="space-y-1">
-                  <label className="text-sm font-bold text-[#475569]">التصنيف (الفئة)</label>
-                  <select value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} className="w-full border border-[#E2E8F0] rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#2180B2] focus:outline-none bg-white">
+                <div className="space-y-1.5">
+                  <label className="text-sm font-bold text-[#47516B] dark:text-[#A1ABCA]">التصنيف (الفئة)</label>
+                  <select value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} className="w-full border border-[#D4E1F5] dark:border-[#2E284A] bg-white dark:bg-[#181429] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none">
                     <option value="">-- اختر الفئة --</option>
                     {categories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
                   </select>
                 </div>
-                <div className="space-y-1">
-                  <label className="text-sm font-bold text-[#475569]">مكان التخزين (الرف)</label>
-                  <input type="text" value={formData.storageLocation} onChange={e => setFormData({...formData, storageLocation: e.target.value})} className="w-full border border-[#E2E8F0] rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#2180B2] focus:outline-none" />
+                <div className="space-y-1.5">
+                  <label className="text-sm font-bold text-[#47516B] dark:text-[#A1ABCA]">مكان التخزين (الرف)</label>
+                  <input type="text" value={formData.storageLocation} onChange={e => setFormData({...formData, storageLocation: e.target.value})} className="w-full border border-[#D4E1F5] dark:border-[#2E284A] bg-white dark:bg-[#181429] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none" />
                 </div>
 
-                <div className="space-y-1 p-3 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0]">
-                  <label className="text-sm font-bold text-[#475569]">سعر الشراء</label>
+                <div className="space-y-1 p-3 bg-[#F5F8FF] dark:bg-[#181429] rounded-xl border border-[#E1EAF8] dark:border-[#25203B]">
+                  <label className="text-sm font-bold text-[#47516B] dark:text-[#A1ABCA]">سعر الشراء</label>
                   <div className="flex items-center gap-2 mt-1">
                     <input 
                       type="number" 
@@ -527,13 +526,13 @@ export default function Inventory() {
                       placeholder="0"
                       value={formData.purchasePrice} 
                       onChange={e => setFormData({...formData, purchasePrice: e.target.value === '' ? '' : Number(e.target.value)})} 
-                      className="w-full border border-[#E2E8F0] rounded-lg px-3 py-1.5 focus:outline-none" 
+                      className="w-full border border-[#D4E1F5] dark:border-[#2E284A] bg-white dark:bg-[#110E1E] text-[#0A041A] dark:text-[#F4F7FF] rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#5496FA] tabular-nums" 
                     />
-                    <span className="text-xs font-bold text-[#94A3B8]">ج.م</span>
+                    <span className="text-xs font-bold text-[#78839E]">ج.م</span>
                   </div>
                 </div>
-                <div className="space-y-1 p-3 bg-[#F0FDF4] rounded-xl border border-[#BBF7D0]">
-                  <label className="text-sm font-bold text-[#16A34A]">سعر البيع</label>
+                <div className="space-y-1 p-3 bg-[#EEF4FE] dark:bg-[#181429] rounded-xl border border-[#5496FA]/30">
+                  <label className="text-sm font-bold text-[#2E74E8] dark:text-[#5496FA]">سعر البيع</label>
                   <div className="flex items-center gap-2 mt-1">
                     <input 
                       type="number" 
@@ -541,18 +540,18 @@ export default function Inventory() {
                       placeholder="0"
                       value={formData.sellPrice} 
                       onChange={e => setFormData({...formData, sellPrice: e.target.value === '' ? '' : Number(e.target.value)})} 
-                      className="w-full border border-[#E2E8F0] rounded-lg px-3 py-1.5 focus:outline-none font-bold" 
+                      className="w-full border border-[#D4E1F5] dark:border-[#2E284A] bg-white dark:bg-[#110E1E] text-[#0A041A] dark:text-[#F4F7FF] rounded-lg px-3 py-1.5 focus:outline-none focus:border-[#5496FA] font-bold tabular-nums" 
                     />
-                    <span className="text-xs font-bold text-[#16A34A]">ج.م</span>
+                    <span className="text-xs font-bold text-[#2E74E8] dark:text-[#5496FA]">ج.م</span>
                   </div>
                 </div>
               </div>
 
               <div className="pt-6 flex justify-end gap-3">
-                <button type="button" onClick={() => setIsModalOpen(false)} className="px-6 py-3 text-sm font-bold text-[#475569] bg-[#F1F5F9] rounded-xl hover:bg-[#E2E8F0] cursor-pointer border-none transition-colors">
+                <button type="button" onClick={() => setIsModalOpen(false)} className="px-6 py-3 text-sm font-bold text-[#47516B] dark:text-[#A1ABCA] bg-[#F5F8FF] dark:bg-[#181429] rounded-xl hover:bg-[#EEF4FE] dark:hover:bg-[#201B36] cursor-pointer border border-[#E1EAF8] dark:border-[#2E284A] transition-colors">
                   إلغاء الأمر
                 </button>
-                <button type="submit" className="flex items-center gap-2 px-6 py-3 text-sm font-bold text-white bg-[#2180B2] rounded-xl hover:bg-[#1A6B94] cursor-pointer border-none shadow-sm transition-colors">
+                <button type="submit" className="flex items-center gap-2 px-6 py-3 text-sm font-bold text-white bg-[#5496FA] rounded-xl hover:bg-[#3B82F6] cursor-pointer border-none shadow-sm shadow-[#5496FA]/25 transition-colors">
                   <Plus className="w-4 h-4"/>
                   {editingItem ? 'حفظ التعديلات' : 'إضافة إلى المستودع'}
                 </button>
@@ -564,11 +563,11 @@ export default function Inventory() {
 
       {/* Category Management Modal */}
       {isCategoryModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A2332]/50 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-sm overflow-hidden flex flex-col">
-            <div className="px-6 py-4 border-b border-[#E2E8F0] flex justify-between items-center bg-[#F8FAFC]">
-              <h3 className="text-lg font-bold text-[#1E293B]">إدارة الفئات</h3>
-              <button onClick={() => setIsCategoryModalOpen(false)} className="text-[#94A3B8] hover:text-[#DC2626] transition-colors cursor-pointer bg-transparent border-none">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A041A]/65 backdrop-blur-sm p-4">
+          <div className="bg-white dark:bg-[#110E1E] border border-[#E1EAF8] dark:border-[#25203B] rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden flex flex-col">
+            <div className="px-6 py-4 border-b border-[#E1EAF8] dark:border-[#25203B] flex justify-between items-center bg-[#F5F8FF] dark:bg-[#181429]">
+              <h3 className="text-lg font-extrabold text-[#0A041A] dark:text-[#F4F7FF]">إدارة الفئات</h3>
+              <button onClick={() => setIsCategoryModalOpen(false)} className="text-[#78839E] hover:text-[#DC2626] transition-colors cursor-pointer bg-transparent border-none">
                 <X className="w-6 h-6" />
               </button>
             </div>
@@ -580,12 +579,12 @@ export default function Inventory() {
                    value={newCatName} 
                    onChange={e => setNewCatName(e.target.value)} 
                    placeholder="اسم الفئة الجديدة..."
-                   className="flex-1 border border-[#E2E8F0] rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#2180B2]"
+                   className="flex-1 border border-[#D4E1F5] dark:border-[#2E284A] bg-white dark:bg-[#181429] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA]"
                    onKeyDown={(e) => { if (e.key === 'Enter') handleAddCategory(); }}
                  />
                  <button 
                    onClick={handleAddCategory}
-                   className="px-4 py-2 bg-[#2180B2] text-white rounded-lg font-bold text-sm cursor-pointer border-none"
+                   className="px-4 py-2 bg-[#5496FA] hover:bg-[#3B82F6] text-white rounded-xl font-bold text-sm cursor-pointer border-none transition-colors"
                  >
                    إضافة
                  </button>
@@ -593,11 +592,11 @@ export default function Inventory() {
                
                <div className="space-y-2 mt-4 max-h-60 overflow-y-auto">
                  {categories.map(cat => (
-                   <div key={cat} className="flex justify-between items-center px-4 py-2 bg-[#F8FAFC] rounded-lg border border-[#E2E8F0]">
-                     <span className="font-bold text-[#1E293B] text-sm">{cat}</span>
+                   <div key={cat} className="flex justify-between items-center px-4 py-2 bg-[#F5F8FF] dark:bg-[#181429] rounded-xl border border-[#E1EAF8] dark:border-[#25203B]">
+                     <span className="font-bold text-[#0A041A] dark:text-[#F4F7FF] text-sm">{cat}</span>
                      <button 
                        onClick={() => setCategoryToDelete(cat)}
-                       className="p-1 text-[#DC2626] hover:bg-[#FEF2F2] rounded cursor-pointer border-none bg-transparent"
+                       className="p-1 text-[#DC2626] dark:text-red-400 hover:bg-red-500/10 rounded cursor-pointer border-none bg-transparent"
                        title="حذف الفئة"
                      >
                        <Trash2 className="w-4 h-4" />
@@ -605,7 +604,7 @@ export default function Inventory() {
                    </div>
                  ))}
                  {categories.length === 0 && (
-                   <p className="text-center text-[#94A3B8] text-sm mt-4">لا توجد فئات</p>
+                   <p className="text-center text-[#78839E] text-sm mt-4">لا توجد فئات</p>
                  )}
                </div>
             </div>
@@ -615,66 +614,66 @@ export default function Inventory() {
 
       {/* Viewing Item Modal */}
       {viewingItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/50 backdrop-blur-sm p-4 print:hidden">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col">
-            <div className="px-6 py-4 border-b border-[#E2E8F0] flex justify-between items-center bg-[#F8FAFC]">
-              <h3 className="text-lg font-bold text-[#1E293B] flex items-center gap-2">
-                <PackageOpen className="w-5 h-5 text-[#2180B2]" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A041A]/65 backdrop-blur-sm p-4 print:hidden">
+          <div className="bg-white dark:bg-[#110E1E] border border-[#E1EAF8] dark:border-[#25203B] rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col">
+            <div className="px-6 py-4 border-b border-[#E1EAF8] dark:border-[#25203B] flex justify-between items-center bg-[#F5F8FF] dark:bg-[#181429]">
+              <h3 className="text-lg font-extrabold text-[#0A041A] dark:text-[#F4F7FF] flex items-center gap-2">
+                <PackageOpen className="w-5 h-5 text-[#2E74E8] dark:text-[#5496FA]" />
                 تفاصيل المنتج
               </h3>
-              <button onClick={() => setViewingItem(null)} className="text-[#94A3B8] hover:text-[#DC2626] transition-colors cursor-pointer bg-transparent border-none">
+              <button onClick={() => setViewingItem(null)} className="text-[#78839E] hover:text-[#DC2626] transition-colors cursor-pointer bg-transparent border-none">
                 <X className="w-6 h-6" />
               </button>
             </div>
             
             <div className="p-6 space-y-6">
-              <div className="flex flex-col items-center justify-center p-4 !bg-white rounded-xl border border-[#E2E8F0] shadow-inner overflow-hidden">
+              <div className="flex flex-col items-center justify-center p-4 bg-white rounded-xl border border-[#E1EAF8] overflow-hidden">
                  <Barcode value={viewingItem.code} width={1.8} height={60} displayValue={true} />
               </div>
               
               <div className="grid grid-cols-2 gap-y-4 gap-x-6 text-sm">
                  <div>
-                   <p className="text-[#94A3B8] font-bold mb-1">اسم القطعة</p>
-                   <p className="font-bold text-[#1E293B]">{viewingItem.name}</p>
+                   <p className="text-[#78839E] dark:text-[#A1ABCA] font-bold mb-1">اسم القطعة</p>
+                   <p className="font-bold text-[#0A041A] dark:text-[#F4F7FF]">{viewingItem.name}</p>
                  </div>
                  <div>
-                   <p className="text-[#94A3B8] font-bold mb-1">الماركة</p>
-                   <p className="font-bold text-[#1E293B]">{viewingItem.brand || '-'}</p>
+                   <p className="text-[#78839E] dark:text-[#A1ABCA] font-bold mb-1">الماركة</p>
+                   <p className="font-bold text-[#0A041A] dark:text-[#F4F7FF]">{viewingItem.brand || '-'}</p>
                  </div>
                  <div>
-                   <p className="text-[#94A3B8] font-bold mb-1">السيارات المتوافقة</p>
-                   <p className="font-bold text-[#1E293B]">{viewingItem.compatibleCars || '-'}</p>
+                   <p className="text-[#78839E] dark:text-[#A1ABCA] font-bold mb-1">السيارات المتوافقة</p>
+                   <p className="font-bold text-[#0A041A] dark:text-[#F4F7FF]">{viewingItem.compatibleCars || '-'}</p>
                  </div>
                  <div>
-                   <p className="text-[#94A3B8] font-bold mb-1">التصنيف</p>
-                   <p className="font-bold text-[#1E293B]">{viewingItem.category}</p>
+                   <p className="text-[#78839E] dark:text-[#A1ABCA] font-bold mb-1">التصنيف</p>
+                   <p className="font-bold text-[#0A041A] dark:text-[#F4F7FF]">{viewingItem.category}</p>
                  </div>
                  <div>
-                   <p className="text-[#94A3B8] font-bold mb-1">مكان التخزين</p>
-                   <p className="font-bold text-[#1E293B]">{viewingItem.storageLocation || '-'}</p>
+                   <p className="text-[#78839E] dark:text-[#A1ABCA] font-bold mb-1">مكان التخزين</p>
+                   <p className="font-bold text-[#0A041A] dark:text-[#F4F7FF]">{viewingItem.storageLocation || '-'}</p>
                  </div>
                  <div>
-                   <p className="text-[#94A3B8] font-bold mb-1">الكمية الحالية</p>
-                   <p className={"font-bold " + (viewingItem.quantity > 0 ? "text-[#16A34A]" : "text-[#DC2626]")}>{viewingItem.quantity} قطعة</p>
+                   <p className="text-[#78839E] dark:text-[#A1ABCA] font-bold mb-1">الكمية الحالية</p>
+                   <p className={"font-bold tabular-nums " + (viewingItem.quantity > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-[#DC2626] dark:text-red-400")}>{viewingItem.quantity} قطعة</p>
                  </div>
-                 <div className="p-3 bg-[#EEF2FF] rounded-lg border border-[#E0E7FF]">
-                   <p className="text-[#4F46E5] font-bold mb-1 text-xs">سعر الشراء</p>
-                   <p className="font-bold text-[#1E293B] font-mono text-base">{viewingItem.purchasePrice} ج.م</p>
+                 <div className="p-3 bg-[#F5F8FF] dark:bg-[#181429] rounded-xl border border-[#E1EAF8] dark:border-[#25203B]">
+                   <p className="text-[#47516B] dark:text-[#A1ABCA] font-bold mb-1 text-xs">سعر الشراء</p>
+                   <p className="font-extrabold text-[#0A041A] dark:text-[#F4F7FF] tabular-nums text-base">{viewingItem.purchasePrice} ج.م</p>
                  </div>
-                 <div className="p-3 bg-[#F0FDF4] rounded-lg border border-[#BBF7D0]">
-                   <p className="text-[#16A34A] font-bold mb-1 text-xs">سعر البيع</p>
-                   <p className="font-bold text-[#16A34A] font-mono text-base">{viewingItem.sellPrice} ج.م</p>
+                 <div className="p-3 bg-[#EEF4FE] dark:bg-[#181429] rounded-xl border border-[#5496FA]/30">
+                   <p className="text-[#2E74E8] dark:text-[#5496FA] font-bold mb-1 text-xs">سعر البيع</p>
+                   <p className="font-extrabold text-[#2E74E8] dark:text-[#5496FA] tabular-nums text-base">{viewingItem.sellPrice} ج.م</p>
                  </div>
               </div>
               
-              <div className="pt-2 flex justify-center gap-3">
-                 <button onClick={() => { setViewingItem(null); setPrintingBarcodeItem(viewingItem); }} className="flex items-center gap-2 px-6 py-2.5 bg-[#F1F5F9] text-[#475569] rounded-xl hover:bg-[#E2E8F0] font-bold text-sm transition-colors border-none cursor-pointer">
-                   <Printer className="w-4 h-4" /> طباعة الباركود
+              <div className="pt-2 flex justify-center gap-3 flex-wrap">
+                 <button onClick={() => { setViewingItem(null); setPrintingBarcodeItem(viewingItem); }} className="flex items-center gap-2 px-5 py-2.5 bg-[#F5F8FF] dark:bg-[#181429] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl hover:bg-[#EEF4FE] dark:hover:bg-[#201B36] font-bold text-sm transition-colors border border-[#E1EAF8] dark:border-[#2E284A] cursor-pointer">
+                   <Printer className="w-4 h-4 text-[#2E74E8] dark:text-[#5496FA]" /> طباعة الباركود
                  </button>
-                 <button onClick={() => { setViewingItem(null); openEdit(viewingItem); }} className="flex items-center gap-2 px-6 py-2.5 bg-[#2180B2] text-white rounded-xl hover:bg-[#1A6B94] font-bold text-sm transition-colors border-none cursor-pointer">
+                 <button onClick={() => { setViewingItem(null); openEdit(viewingItem); }} className="flex items-center gap-2 px-5 py-2.5 bg-[#5496FA] text-white rounded-xl hover:bg-[#3B82F6] font-bold text-sm transition-colors border-none cursor-pointer shadow-sm shadow-[#5496FA]/25">
                    <Edit className="w-4 h-4" /> تعديل المنتج
                  </button>
-                 <button onClick={() => { setItemToDelete(viewingItem); }} className="flex items-center gap-2 px-5 py-2.5 bg-red-50 text-red-600 hover:bg-red-100 rounded-xl font-bold text-sm transition-colors border border-red-200 cursor-pointer">
+                 <button onClick={() => { setItemToDelete(viewingItem); }} className="flex items-center gap-2 px-5 py-2.5 bg-red-500/10 text-[#DC2626] dark:text-red-400 hover:bg-red-500/20 rounded-xl font-bold text-sm transition-colors border border-red-500/20 cursor-pointer">
                    <Trash2 className="w-4 h-4" /> حذف
                  </button>
               </div>
@@ -694,7 +693,7 @@ export default function Inventory() {
         itemName={itemToDelete?.name}
         itemDetails={
           itemToDelete ? (
-            <div className="grid grid-cols-2 gap-2 mt-1 font-mono text-xs">
+            <div className="grid grid-cols-2 gap-2 mt-1 font-mono text-xs tabular-nums">
               <div>الكود: {itemToDelete.code}</div>
               <div>الكمية: {itemToDelete.quantity} قطعة</div>
               <div>سعر البيع: {itemToDelete.sellPrice} ج.م</div>
@@ -721,30 +720,30 @@ export default function Inventory() {
 
       {/* Print Barcode View */}
       {printingBarcodeItem && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/80 backdrop-blur-sm flex flex-col print:bg-transparent print:backdrop-blur-none print:static print:inset-auto print:overflow-visible">
-           <div className="p-4 flex gap-4 justify-between items-center border-b border-[#E2E8F0] dark:border-[#263552] print:hidden bg-white dark:bg-[#141E33] shadow-sm shrink-0">
+        <div className="fixed inset-0 z-50 bg-[#0A041A]/80 backdrop-blur-sm flex flex-col print:bg-transparent print:backdrop-blur-none print:static print:inset-auto print:overflow-visible">
+           <div className="p-4 flex gap-4 justify-between items-center border-b border-[#E1EAF8] dark:border-[#25203B] print:hidden bg-white dark:bg-[#110E1E] shadow-sm shrink-0">
              <div className="flex items-center gap-2">
-               <ScanLine className="w-5 h-5 text-[#2180B2]" />
-               <h3 className="font-bold text-base text-[#1E293B]">معاينة ملصق الباركود للطباعة</h3>
+               <ScanLine className="w-5 h-5 text-[#2E74E8] dark:text-[#5496FA]" />
+               <h3 className="font-extrabold text-base text-[#0A041A] dark:text-[#F4F7FF]">معاينة ملصق الباركود للطباعة</h3>
              </div>
              <div className="flex items-center gap-3">
                <button 
                  onClick={() => { setTimeout(() => window.print(), 100); }}
-                 className="px-6 py-2 bg-[#2180B2] text-white rounded-xl font-bold hover:bg-[#1A6B94] transition-colors border-none cursor-pointer flex items-center gap-2 shadow-sm"
+                 className="px-6 py-2 bg-[#5496FA] text-white rounded-xl font-bold hover:bg-[#3B82F6] transition-colors border-none cursor-pointer flex items-center gap-2 shadow-sm shadow-[#5496FA]/25"
                >
                  <Printer className="w-4 h-4" />
                  طباعة الملصق الآن
                </button>
                <button 
                  onClick={() => setPrintingBarcodeItem(null)}
-                 className="px-5 py-2 bg-[#F1F5F9] dark:bg-[#1E2D4A] text-[#475569] dark:text-[#E2E8F0] rounded-xl font-bold hover:bg-[#E2E8F0] transition-colors border-none cursor-pointer"
+                 className="px-5 py-2 bg-[#F5F8FF] dark:bg-[#181429] text-[#47516B] dark:text-[#A1ABCA] rounded-xl font-bold hover:bg-[#EEF4FE] dark:hover:bg-[#201B36] transition-colors border border-[#E1EAF8] dark:border-[#2E284A] cursor-pointer"
                >
                  إغلاق
                </button>
              </div>
            </div>
            
-           <div className="flex-1 overflow-auto flex items-center justify-center p-6 bg-[#0B132B]/40 print:p-0 print:bg-transparent">
+           <div className="flex-1 overflow-auto flex items-center justify-center p-6 bg-[#0A041A]/40 print:p-0 print:bg-transparent">
              <div className="p-6 rounded-3xl shadow-2xl bg-transparent print:shadow-none print:border-none print:p-0 flex flex-col items-center justify-center">
                <div 
                  className="barcode-sticker-card text-center p-6 border-2 border-black rounded-2xl w-80 shadow-2xl print:shadow-none print:border-[2px] print:border-black"
@@ -755,7 +754,7 @@ export default function Inventory() {
                  <div className="flex justify-center my-3 bg-white p-2 rounded-lg" style={{ backgroundColor: '#ffffff' }}>
                    <Barcode value={printingBarcodeItem.code} width={2.2} height={70} displayValue={true} />
                  </div>
-                 <p className="mt-2 text-2xl font-black font-mono" style={{ color: '#000000' }}>{printingBarcodeItem.sellPrice} ج.م</p>
+                 <p className="mt-2 text-2xl font-black font-mono tabular-nums" style={{ color: '#000000' }}>{printingBarcodeItem.sellPrice} ج.م</p>
                </div>
              </div>
            </div>

@@ -494,15 +494,15 @@ export default function Suppliers() {
     <div className={`space-y-6 ${selectedSupplierHistory || printingPurchase ? 'print:hidden' : ''}`}>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-[#1E293B]">حسابات الموردين والمشتريات</h2>
-          <p className="mt-1 text-sm text-[#475569]">إدارة بيانات الموردين وتسجيل عمليات الشراء التي تُسمِّع في المخزن فوراً</p>
+          <h2 className="text-2xl font-extrabold text-[#0A041A] dark:text-[#F4F7FF] tracking-tight">حسابات الموردين والمشتريات</h2>
+          <p className="mt-1 text-sm text-[#47516B] dark:text-[#A1ABCA]">إدارة بيانات الموردين وتسجيل عمليات الشراء التي تُسمِّع في المخزن فوراً</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex gap-3 flex-wrap">
           <button 
             onClick={() => setIsPurchaseModalOpen(true)}
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-[#10B981] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#059669] cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0A041A] dark:bg-[#FAB55A] px-4 py-2.5 text-sm font-bold text-white dark:text-[#0A041A] transition-colors hover:bg-[#1C1730] dark:hover:bg-[#F2A541] cursor-pointer shadow-sm border border-[#25203B] dark:border-transparent"
           >
-            <ShoppingCart className="h-4 w-4" />
+            <ShoppingCart className="h-4 w-4 text-[#FAB55A] dark:text-[#0A041A]" />
             شراء أصناف وتوريد
           </button>
           <button 
@@ -511,7 +511,7 @@ export default function Suppliers() {
               setNewSupplier({ name: '', phone: '', balance: 0 });
               setIsAddSupplierModalOpen(true);
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8] cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#5496FA] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#3B82F6] cursor-pointer shadow-sm shadow-[#5496FA]/25 border-none"
           >
             <Plus className="h-4 w-4" />
             مورد جديد
@@ -519,17 +519,17 @@ export default function Suppliers() {
         </div>
       </div>
 
-      <div className="bg-white rounded-xl border border-[#E2E8F0] shadow-sm flex flex-col">
-        <div className="p-5 border-b border-[#E2E8F0] flex flex-col sm:flex-row gap-4 justify-between items-center">
+      <div className="bg-white dark:bg-[#110E1E] rounded-2xl border border-[#E1EAF8] dark:border-[#25203B] shadow-sm flex flex-col overflow-hidden">
+        <div className="p-5 border-b border-[#E1EAF8] dark:border-[#25203B] flex flex-col sm:flex-row gap-4 justify-between items-center">
           <div className="relative w-full sm:max-w-md">
-            <div className="absolute inset-y-0 right-3 flex items-center pr-1 pointer-events-none text-[#94A3B8]">
+            <div className="absolute inset-y-0 right-3 flex items-center pr-1 pointer-events-none text-[#78839E] dark:text-[#7781A3]">
               <Search className="h-4 w-4" aria-hidden="true" />
             </div>
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="block w-full bg-[#F1F5F9] border-none rounded-lg pr-10 pl-4 py-2 text-sm focus:ring-2 focus:ring-[#2563EB] focus:outline-none"
+              className="block w-full bg-[#F5F8FF] dark:bg-[#181429] border border-[#D4E1F5] dark:border-[#2E284A] text-[#0A041A] dark:text-[#F4F7FF] placeholder:text-[#78839E] dark:placeholder:text-[#7781A3] rounded-xl pr-10 pl-4 py-2.5 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none"
               placeholder="بحث باسم المورد..."
             />
           </div>
@@ -538,29 +538,29 @@ export default function Suppliers() {
         {/* Mobile View: Supplier Cards */}
         <div className="block md:hidden px-3 py-3 space-y-3">
           {filteredSuppliers.length === 0 ? (
-            <div className="text-center py-8 text-[#94A3B8]">
+            <div className="text-center py-8 text-[#78839E] dark:text-[#A1ABCA]">
               لا يوجد موردين مطابقين للبحث
             </div>
           ) : (
             filteredSuppliers.map((supplier) => (
               <div 
                 key={supplier.id}
-                className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3.5 space-y-3 shadow-xs"
+                className="bg-[#F5F8FF] dark:bg-[#181429] border border-[#E1EAF8] dark:border-[#25203B] rounded-xl p-3.5 space-y-3"
               >
                 <div className="flex justify-between items-start gap-2">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-10 h-10 rounded-full bg-[#E2E8F0] flex items-center justify-center text-[#475569] shrink-0 font-bold">
+                    <div className="w-10 h-10 rounded-xl bg-[#EEF4FE] dark:bg-[#110E1E] border border-[#D4E1F5] dark:border-[#2E284A] flex items-center justify-center text-[#2E74E8] dark:text-[#5496FA] shrink-0 font-bold">
                       <Factory className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-[#1E293B] text-base leading-tight">
+                      <h4 className="font-bold text-[#0A041A] dark:text-[#F4F7FF] text-base leading-tight">
                         {supplier.name}
                       </h4>
                       {supplier.phone && (
                         <div className="flex items-center gap-2 mt-1">
                           <a 
                             href={`tel:${supplier.phone}`} 
-                            className="text-xs font-mono font-medium text-[#2563EB] hover:underline"
+                            className="text-xs font-mono font-medium text-[#2E74E8] dark:text-[#5496FA] hover:underline tabular-nums"
                             dir="ltr"
                           >
                             {supplier.phone}
@@ -571,24 +571,24 @@ export default function Suppliers() {
                   </div>
 
                   <div className="text-left">
-                    <span className="block text-[10px] text-slate-500 font-medium">الرصيد المستحق</span>
-                    <span className={`font-black text-base font-mono ${supplier.balance > 0 ? 'text-[#DC2626]' : supplier.balance < 0 ? 'text-[#16A34A]' : 'text-[#1E293B]'}`}>
+                    <span className="block text-[10px] text-[#78839E] dark:text-[#A1ABCA] font-medium">الرصيد المستحق</span>
+                    <span className={`font-extrabold text-base font-mono tabular-nums ${supplier.balance > 0 ? 'text-[#DC2626] dark:text-red-400' : supplier.balance < 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-[#0A041A] dark:text-[#F4F7FF]'}`}>
                       {Math.abs(supplier.balance).toLocaleString()} <span className="text-[11px] font-normal">ج.م</span>
                     </span>
                     <div className="mt-0.5">
-                      {supplier.balance > 0 && <span className="text-[10px] font-bold text-[#DC2626] bg-red-50 px-1.5 py-0.5 rounded">مطلوب للمورد</span>}
-                      {supplier.balance < 0 && <span className="text-[10px] font-bold text-[#16A34A] bg-emerald-50 px-1.5 py-0.5 rounded">دائن للمحل</span>}
-                      {supplier.balance === 0 && <span className="text-[10px] font-bold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">خالص</span>}
+                      {supplier.balance > 0 && <span className="text-[10px] font-bold text-[#DC2626] dark:text-red-400 bg-red-500/10 px-1.5 py-0.5 rounded">مطلوب للمورد</span>}
+                      {supplier.balance < 0 && <span className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">دائن للمحل</span>}
+                      {supplier.balance === 0 && <span className="text-[10px] font-bold text-[#47516B] dark:text-[#A1ABCA] bg-white dark:bg-[#110E1E] px-1.5 py-0.5 rounded border border-[#E1EAF8] dark:border-[#2E284A]">خالص</span>}
                     </div>
                   </div>
                 </div>
 
                 {/* Action Bar */}
-                <div className="flex items-center justify-between pt-1 border-t border-[#E2E8F0]/70 flex-wrap gap-2">
+                <div className="flex items-center justify-between pt-2 border-t border-[#E1EAF8] dark:border-[#25203B] flex-wrap gap-2">
                   <div className="flex items-center gap-1.5">
                     <button 
                       onClick={() => setSelectedSupplierHistory(supplier)}
-                      className="px-3 py-1.5 bg-[#EFF6FF] text-[#2563EB] rounded-lg font-bold text-xs hover:bg-[#DBEAFE] transition-colors border border-blue-200 flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 bg-[#EEF4FE] dark:bg-[#110E1E] text-[#2E74E8] dark:text-[#5496FA] rounded-lg font-bold text-xs hover:bg-[#5496FA] hover:text-white transition-colors border border-[#D4E1F5] dark:border-[#2E284A] flex items-center gap-1 cursor-pointer"
                     >
                       <History className="w-3.5 h-3.5" />
                       <span>كشف الحساب</span>
@@ -599,7 +599,7 @@ export default function Suppliers() {
                         href={`https://wa.me/2${supplier.phone.startsWith('0') ? supplier.phone.substring(1) : supplier.phone}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="p-1.5 bg-[#E6F4EA] border border-[#CEEAD6] text-[#137333] rounded-lg hover:bg-[#CEEAD6] transition-colors cursor-pointer flex items-center justify-center"
+                        className="p-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 rounded-lg hover:bg-emerald-500/20 transition-colors cursor-pointer flex items-center justify-center"
                         title="مراسلة عبر واتساب"
                       >
                         <MessageCircle className="w-4 h-4" />
@@ -612,7 +612,7 @@ export default function Suppliers() {
                           setPaymentSupplier(supplier);
                           setPaymentAmount(supplier.balance);
                         }}
-                        className="px-2.5 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg font-bold text-xs hover:bg-emerald-100 transition-colors flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1.5 bg-[#FAB55A]/20 text-[#0A041A] dark:text-[#FAB55A] border border-[#FAB55A]/40 rounded-lg font-bold text-xs hover:bg-[#FAB55A]/30 transition-colors flex items-center gap-1 cursor-pointer"
                       >
                         <Banknote className="w-3.5 h-3.5" />
                         <span>سداد</span>
@@ -623,14 +623,14 @@ export default function Suppliers() {
                   <div className="flex items-center gap-1.5 mr-auto">
                     <button 
                       onClick={() => openEditSupplierModal(supplier)}
-                      className="p-1.5 bg-white border border-[#E2E8F0] text-[#475569] rounded-lg hover:bg-[#F1F5F9] hover:text-[#2563EB] transition-colors cursor-pointer"
+                      className="p-1.5 bg-white dark:bg-[#110E1E] border border-[#E1EAF8] dark:border-[#2E284A] text-[#47516B] dark:text-[#A1ABCA] rounded-lg hover:bg-[#EEF4FE] hover:text-[#2E74E8] dark:hover:text-[#5496FA] transition-colors cursor-pointer"
                       title="تعديل"
                     >
                       <Edit2 className="w-4 h-4" />
                     </button>
                     <button 
                       onClick={() => handleDeleteSupplier(supplier)}
-                      className="p-1.5 bg-red-50 border border-red-200 text-red-600 rounded-lg hover:bg-red-100 transition-colors cursor-pointer"
+                      className="p-1.5 bg-red-500/10 border border-red-500/20 text-[#DC2626] dark:text-red-400 rounded-lg hover:bg-red-500/20 transition-colors cursor-pointer"
                       title="حذف"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -645,7 +645,7 @@ export default function Suppliers() {
         {/* Desktop View: Full Table */}
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-right">
-            <thead className="bg-[#F7FAFC] text-xs font-bold text-[#475569] uppercase tracking-wider">
+            <thead className="bg-[#EEF4FE]/70 dark:bg-[#181429] text-xs font-bold text-[#47516B] dark:text-[#A1ABCA] uppercase tracking-wider border-b border-[#E1EAF8] dark:border-[#25203B]">
               <tr>
                 <th className="px-6 py-4">اسم المورد</th>
                 <th className="px-6 py-4">رقم الهاتف</th>
@@ -654,42 +654,42 @@ export default function Suppliers() {
                 <th className="px-6 py-4 text-center">الإجراءات</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0] text-sm">
+            <tbody className="divide-y divide-[#E1EAF8] dark:divide-[#25203B] text-sm">
               {filteredSuppliers.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-6 py-8 text-center text-[#94A3B8]">
+                  <td colSpan={5} className="px-6 py-8 text-center text-[#78839E] dark:text-[#A1ABCA]">
                     لا يوجد موردين مطابقين للبحث
                   </td>
                 </tr>
               ) : (
                 filteredSuppliers.map((supplier) => (
-                  <tr key={supplier.id} className="hover:bg-[#F8FAFC]">
-                    <td className="px-6 py-4 font-bold text-[#1E293B]">
+                  <tr key={supplier.id} className="hover:bg-[#F5F8FF]/70 dark:hover:bg-[#181429]/70 transition-colors">
+                    <td className="px-6 py-4 font-bold text-[#0A041A] dark:text-[#F4F7FF]">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-[#E2E8F0] flex items-center justify-center text-[#475569]">
+                        <div className="w-8 h-8 rounded-xl bg-[#EEF4FE] dark:bg-[#181429] border border-[#D4E1F5] dark:border-[#2E284A] flex items-center justify-center text-[#2E74E8] dark:text-[#5496FA]">
                           <Factory className="w-4 h-4" />
                         </div>
                         {supplier.name}
                       </div>
                     </td>
-                    <td className="px-6 py-4 font-mono text-[#475569]">{supplier.phone}</td>
-                    <td className="px-6 py-4 font-bold" dir="ltr">
-                      <span className={supplier.balance > 0 ? 'text-[#DC2626]' : supplier.balance < 0 ? 'text-[#16A34A]' : 'text-[#1E293B]'}>
+                    <td className="px-6 py-4 font-mono text-[#47516B] dark:text-[#A1ABCA] tabular-nums">{supplier.phone}</td>
+                    <td className="px-6 py-4 font-extrabold tabular-nums" dir="ltr">
+                      <span className={supplier.balance > 0 ? 'text-[#DC2626] dark:text-red-400' : supplier.balance < 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-[#0A041A] dark:text-[#F4F7FF]'}>
                         {Math.abs(supplier.balance).toLocaleString()}
                       </span>
                     </td>
                     <td className="px-6 py-4">
-                      {supplier.balance > 0 && <span className="px-2 py-1 rounded-md text-[11px] font-bold bg-[#FEF2F2] text-[#DC2626] whitespace-nowrap">مطلوب تسديده للمورد</span>}
-                      {supplier.balance < 0 && <span className="px-2 py-1 rounded-md text-[11px] font-bold bg-[#F0FDF4] text-[#16A34A] whitespace-nowrap">الورشة دائنة للمورد</span>}
-                      {supplier.balance === 0 && <span className="px-2 py-1 rounded-md text-[11px] font-bold bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0] whitespace-nowrap">خالص</span>}
+                      {supplier.balance > 0 && <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-red-500/10 text-[#DC2626] dark:text-red-400 whitespace-nowrap">مطلوب تسديده للمورد</span>}
+                      {supplier.balance < 0 && <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 whitespace-nowrap">الورشة دائنة للمورد</span>}
+                      {supplier.balance === 0 && <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#F5F8FF] dark:bg-[#181429] text-[#47516B] dark:text-[#A1ABCA] border border-[#E1EAF8] dark:border-[#2E284A] whitespace-nowrap">خالص</span>}
                     </td>
                     <td className="px-6 py-4 text-center">
                       <div className="flex items-center justify-center gap-2">
                         <button 
                           onClick={() => setSelectedSupplierHistory(supplier)}
-                          className="inline-flex items-center justify-center gap-2 px-3 py-2 bg-[#F1F5F9] text-[#475569] rounded-lg font-bold text-xs hover:bg-[#E2E8F0] transition-colors border-none cursor-pointer"
+                          className="inline-flex items-center justify-center gap-2 px-3 py-2 bg-[#F5F8FF] dark:bg-[#181429] text-[#0A041A] dark:text-[#F4F7FF] border border-[#E1EAF8] dark:border-[#2E284A] rounded-lg font-bold text-xs hover:bg-[#EEF4FE] dark:hover:bg-[#201B36] transition-colors cursor-pointer"
                         >
-                          <History className="w-4 h-4" />
+                          <History className="w-4 h-4 text-[#2E74E8] dark:text-[#5496FA]" />
                           السجل
                         </button>
                         {supplier.phone && (
@@ -698,7 +698,7 @@ export default function Suppliers() {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center justify-center w-8 h-8 bg-[#E6F4EA] border border-[#CEEAD6] text-[#137333] rounded-lg hover:bg-[#CEEAD6] transition-colors cursor-pointer"
+                            className="inline-flex items-center justify-center w-8 h-8 bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 rounded-lg hover:bg-emerald-500/20 transition-colors cursor-pointer"
                             title="مراسلة عبر واتساب"
                           >
                             <MessageCircle className="w-4 h-4" />
@@ -711,7 +711,7 @@ export default function Suppliers() {
                               setPaymentSupplier(supplier);
                               setPaymentAmount(supplier.balance);
                             }}
-                            className="inline-flex items-center justify-center gap-2 px-3 py-2 bg-[#EFF6FF] text-[#2563EB] rounded-lg font-bold text-xs hover:bg-[#DBEAFE] transition-colors border-none cursor-pointer"
+                            className="inline-flex items-center justify-center gap-2 px-3 py-2 bg-[#EEF4FE] dark:bg-[#181429] text-[#2E74E8] dark:text-[#5496FA] border border-[#D4E1F5] dark:border-[#2E284A] rounded-lg font-bold text-xs hover:bg-[#5496FA] hover:text-white transition-colors cursor-pointer"
                           >
                             <Banknote className="w-4 h-4" />
                             سداد 
@@ -722,7 +722,7 @@ export default function Suppliers() {
                             e.stopPropagation();
                             openEditSupplierModal(supplier);
                           }}
-                          className="inline-flex items-center justify-center w-8 h-8 bg-white border border-[#E2E8F0] text-[#475569] rounded-lg hover:bg-[#F1F5F9] hover:text-[#2563EB] transition-colors cursor-pointer"
+                          className="inline-flex items-center justify-center w-8 h-8 bg-white dark:bg-[#181429] border border-[#E1EAF8] dark:border-[#2E284A] text-[#47516B] dark:text-[#A1ABCA] rounded-lg hover:bg-[#EEF4FE] hover:text-[#2E74E8] dark:hover:text-[#5496FA] transition-colors cursor-pointer"
                         >
                           <Edit2 className="w-4 h-4" />
                         </button>
@@ -731,7 +731,7 @@ export default function Suppliers() {
                             e.stopPropagation();
                             handleDeleteSupplier(supplier);
                           }}
-                          className="inline-flex items-center justify-center w-8 h-8 bg-white border border-[#E2E8F0] text-[#475569] rounded-lg hover:bg-[#FEE2E2] hover:text-[#DC2626] hover:border-[#FECACA] transition-colors cursor-pointer"
+                          className="inline-flex items-center justify-center w-8 h-8 bg-white dark:bg-[#181429] border border-[#E1EAF8] dark:border-[#2E284A] text-[#47516B] dark:text-[#A1ABCA] rounded-lg hover:bg-red-500/10 hover:text-[#DC2626] dark:hover:text-red-400 hover:border-red-500/20 transition-colors cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -748,102 +748,103 @@ export default function Suppliers() {
 
       {/* Supplier Statement Modal */}
       {selectedSupplierHistory && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/70 backdrop-blur-sm p-2 sm:p-4 print:p-0 print:bg-transparent print:backdrop-blur-none print:items-start print:block print:static print:inset-auto">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh] print:max-h-none print:max-w-none print:w-full print:mx-0 print:h-auto print:shadow-none print:rounded-none border border-[#E2E8F0] print:border-none print:overflow-visible">
-            <div className="px-4 sm:px-6 py-3.5 border-b border-[#E2E8F0] flex flex-wrap gap-2 justify-between items-center bg-[#F8FAFC] print:hidden">
-              <h3 className="font-bold text-base sm:text-lg text-[#1E293B] flex items-center gap-2">
-                <History className="w-5 h-5 text-[#2563EB]" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A041A]/70 backdrop-blur-sm p-2 sm:p-4 print:p-0 print:bg-transparent print:backdrop-blur-none print:items-start print:block print:static print:inset-auto">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[92vh] print:max-h-none print:max-w-none print:w-full print:mx-0 print:h-auto print:shadow-none print:rounded-none border border-[#E1EAF8] print:border-none print:overflow-visible">
+            <div className="px-4 sm:px-6 py-3.5 border-b border-[#E1EAF8] dark:border-[#25203B] flex flex-wrap gap-2 justify-between items-center bg-[#F5F8FF] dark:bg-[#181429] print:hidden">
+              <h3 className="font-extrabold text-base sm:text-lg text-[#0A041A] dark:text-[#F4F7FF] flex items-center gap-2">
+                <History className="w-5 h-5 text-[#2E74E8] dark:text-[#5496FA]" />
                 كشف حساب مورد
               </h3>
               <div className="flex items-center gap-2">
                  <button 
                    onClick={handleShareWhatsApp} 
                    disabled={isGeneratingImage || !selectedSupplierHistory.phone}
-                   className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 bg-[#16A34A] text-white rounded-xl font-bold text-xs hover:bg-[#15803D] transition-colors border-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+                   className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 bg-[#0F9D6E] text-white rounded-xl font-bold text-xs hover:bg-[#0D855C] transition-colors border-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                  >
                     {isGeneratingImage ? <Loader2 className="w-4 h-4 animate-spin" /> : <Share2 className="w-4 h-4" />}
                     <span>مشاركة واتساب</span>
                  </button>
-                 <button onClick={handlePrintStatement} className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 bg-[#2563EB] text-white rounded-xl font-bold text-xs hover:bg-[#1D4ED8] transition-colors border-none cursor-pointer shadow-sm">
+                 <button onClick={handlePrintStatement} className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 bg-[#5496FA] text-white rounded-xl font-bold text-xs hover:bg-[#3B82F6] transition-colors border-none cursor-pointer shadow-sm">
                     <Printer className="w-4 h-4" />
                     <span>طباعة</span>
                  </button>
-                 <button onClick={() => setSelectedSupplierHistory(null)} className="text-[#94A3B8] hover:text-[#DC2626] transition-colors cursor-pointer bg-transparent border-none p-1">
+                 <button onClick={() => setSelectedSupplierHistory(null)} className="text-[#78839E] hover:text-[#DC2626] transition-colors cursor-pointer bg-transparent border-none p-1">
                    <X className="w-6 h-6" />
                  </button>
               </div>
             </div>
             
-            <div id="supplier-statement-printable-area" className="p-4 sm:p-6 overflow-y-auto space-y-6 print:overflow-visible print:p-2 bg-white">
-              <div className="mb-4 pt-2 border-b-2 border-[#E2E8F0] pb-4">
+            {/* Printable Supplier Statement Body - Always crisp white */}
+            <div id="supplier-statement-printable-area" className="p-4 sm:p-6 overflow-y-auto space-y-6 print:overflow-visible print:p-2 bg-white text-[#0A041A]">
+              <div className="mb-4 pt-2 border-b-2 border-[#E1EAF8] pb-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 bg-white rounded-xl overflow-hidden flex items-center justify-center flex-shrink-0 shadow-sm border border-[#E2E8F0]">
+                    <div className="w-14 h-14 bg-white rounded-xl overflow-hidden flex items-center justify-center flex-shrink-0 shadow-sm border border-[#E1EAF8]">
                       <img src={businessProfile?.logo || '/logo.png'} alt="Logo" className="w-full h-full object-contain" />
                     </div>
                     <div>
-                      <h1 className="text-xl sm:text-2xl font-bold text-[#1E293B]">{businessProfile?.name || 'اسم الشركة'}</h1>
-                      <p className="text-xs sm:text-sm font-bold text-[#475569] mt-0.5" dir="ltr">{businessProfile?.phone || 'رقم التليفون'}</p>
+                      <h1 className="text-xl sm:text-2xl font-bold text-[#0A041A]">{businessProfile?.name || 'اسم الشركة'}</h1>
+                      <p className="text-xs sm:text-sm font-bold text-[#47516B] mt-0.5 tabular-nums" dir="ltr">{businessProfile?.phone || 'رقم التليفون'}</p>
                     </div>
                   </div>
                   <div className="text-left">
-                    <h2 className="text-xl sm:text-2xl font-bold text-[#1E293B] mb-1">كشف حساب مورد</h2>
-                    <div className="text-xs sm:text-sm font-bold text-[#475569]">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#0A041A] mb-1">كشف حساب مورد</h2>
+                    <div className="text-xs sm:text-sm font-bold text-[#47516B] tabular-nums">
                       <span>تاريخ التقرير: {new Date().toLocaleDateString('ar-EG')}</span>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center bg-[#F1F5F9] p-4 rounded-xl border border-[#E2E8F0] gap-4 print:bg-transparent print:border-none print:p-0 print:items-end print:mb-6">
+              <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center bg-[#F5F8FF] p-4 rounded-xl border border-[#E1EAF8] gap-4 print:bg-transparent print:border-none print:p-0 print:items-end print:mb-6">
                 <div className="flex items-center gap-3 text-right print:gap-2">
-                  <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#2563EB] shadow-sm print:hidden flex-shrink-0 min-w-[48px]" dir="ltr">
+                  <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#2E74E8] dark:text-[#5496FA] shadow-sm print:hidden flex-shrink-0 min-w-[48px]" dir="ltr">
                     <Factory className="w-6 h-6" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-[#1E293B] text-base sm:text-lg print:text-xl">اسم المورد: {selectedSupplierHistory.name || 'مورد'}</h3>
-                    <p className="text-xs sm:text-sm text-[#475569] font-mono mt-0.5 print:text-[#1E293B]">
+                    <h3 className="font-bold text-[#0A041A] text-base sm:text-lg print:text-xl">اسم المورد: {selectedSupplierHistory.name || 'مورد'}</h3>
+                    <p className="text-xs sm:text-sm text-[#47516B] font-mono mt-0.5 print:text-[#0A041A] tabular-nums">
                       رقم الهاتف: {selectedSupplierHistory.phone ? selectedSupplierHistory.phone : 'غير مسجل'}
                     </p>
                   </div>
                 </div>
-                <div className="text-left bg-white px-5 py-3 rounded-xl shadow-sm border border-[#E2E8F0] w-full sm:w-auto print:shadow-none print:px-4">
-                  <p className="text-xs text-[#475569] font-bold mb-1 block">الرصيد المالي الحالي</p>
-                  <p className={`text-2xl font-black ${selectedSupplierHistory.balance > 0 ? 'text-[#DC2626]' : selectedSupplierHistory.balance < 0 ? 'text-[#16A34A]' : 'text-[#1E293B]'} print:text-black font-mono`} dir="ltr">
-                    {Math.abs(selectedSupplierHistory.balance).toLocaleString()} <span className="text-xs text-[#94A3B8] print:text-black">ج.م</span>
+                <div className="text-left bg-white px-5 py-3 rounded-xl shadow-sm border border-[#E1EAF8] w-full sm:w-auto print:shadow-none print:px-4">
+                  <p className="text-xs text-[#47516B] font-bold mb-1 block">الرصيد المالي الحالي</p>
+                  <p className={`text-2xl font-black tabular-nums ${selectedSupplierHistory.balance > 0 ? 'text-[#DC2626]' : selectedSupplierHistory.balance < 0 ? 'text-[#0F9D6E]' : 'text-[#0A041A]'} print:text-black font-mono`} dir="ltr">
+                    {Math.abs(selectedSupplierHistory.balance).toLocaleString()} <span className="text-xs text-[#78839E] print:text-black">ج.م</span>
                   </p>
-                  <p className="text-[11px] text-[#64748B] mt-0.5 text-center font-bold print:text-black">
+                  <p className="text-[11px] text-[#47516B] mt-0.5 text-center font-bold print:text-black">
                     {selectedSupplierHistory.balance > 0 ? 'مطلوب تسديده للمورد' : selectedSupplierHistory.balance < 0 ? 'رصيد دائن للمحل' : 'حساب خالص غير مدين'}
                   </p>
                 </div>
               </div>
 
-              <div className="overflow-x-auto print:overflow-visible w-full rounded-xl border border-[#E2E8F0] print:border-none">
+              <div className="overflow-x-auto print:overflow-visible w-full rounded-xl border border-[#E1EAF8] print:border-none">
                 <table className="w-full text-right border-collapse min-w-[650px] print:min-w-0">
-                  <thead className="bg-[#F8FAFC]">
+                  <thead className="bg-[#EEF4FE]">
                     <tr>
-                      <th className="px-3.5 py-3 border-b border-[#E2E8F0] font-bold text-[#475569] text-xs sm:text-sm print:text-black">التاريخ</th>
-                      <th className="px-3.5 py-3 border-b border-[#E2E8F0] font-bold text-[#475569] text-xs sm:text-sm print:text-black w-2/5">البيان</th>
-                      <th className="px-3.5 py-3 border-b border-[#E2E8F0] font-bold text-[#475569] text-xs sm:text-sm text-center print:text-black">حركة دائنة (للمورد)</th>
-                      <th className="px-3.5 py-3 border-b border-[#E2E8F0] font-bold text-[#475569] text-xs sm:text-sm text-center print:text-black">حركة مدينة (سداد)</th>
-                      <th className="px-3.5 py-3 border-b border-[#E2E8F0] font-bold text-[#475569] text-xs sm:text-sm text-center print:text-black">الرصيد (ج.م)</th>
-                      <th className="px-3.5 py-3 border-b border-[#E2E8F0] font-bold text-[#475569] text-xs sm:text-sm text-center print:hidden">إجراءات</th>
+                      <th className="px-3.5 py-3 border-b border-[#E1EAF8] font-bold text-[#47516B] text-xs sm:text-sm print:text-black">التاريخ</th>
+                      <th className="px-3.5 py-3 border-b border-[#E1EAF8] font-bold text-[#47516B] text-xs sm:text-sm print:text-black w-2/5">البيان</th>
+                      <th className="px-3.5 py-3 border-b border-[#E1EAF8] font-bold text-[#47516B] text-xs sm:text-sm text-center print:text-black">حركة دائنة (للمورد)</th>
+                      <th className="px-3.5 py-3 border-b border-[#E1EAF8] font-bold text-[#47516B] text-xs sm:text-sm text-center print:text-black">حركة مدينة (سداد)</th>
+                      <th className="px-3.5 py-3 border-b border-[#E1EAF8] font-bold text-[#47516B] text-xs sm:text-sm text-center print:text-black">الرصيد (ج.م)</th>
+                      <th className="px-3.5 py-3 border-b border-[#E1EAF8] font-bold text-[#47516B] text-xs sm:text-sm text-center print:hidden">إجراءات</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E8F0]">
+                  <tbody className="divide-y divide-[#E1EAF8]">
                     {ledgerEntries.length > 0 ? (
                       ledgerEntries.map((row: any, idx) => (
-                        <tr key={`${row.id}-${idx}`} className={row.isInitial ? 'bg-[#F1F5F9] print:bg-gray-100' : 'hover:bg-[#F8FAFC] transition-colors'}>
-                          <td className="px-3.5 py-3 text-xs sm:text-sm text-[#475569] font-mono whitespace-nowrap print:text-black">{row.date}</td>
-                          <td className="px-3.5 py-3 text-xs sm:text-sm text-[#1E293B] font-bold print:text-black">{row.description}</td>
-                          <td className="px-3.5 py-3 text-xs sm:text-sm text-center text-[#DC2626] font-bold print:text-black font-mono" dir="ltr">
+                        <tr key={`${row.id}-${idx}`} className={row.isInitial ? 'bg-[#F5F8FF] print:bg-gray-100' : 'hover:bg-[#F5F8FF]/60 transition-colors'}>
+                          <td className="px-3.5 py-3 text-xs sm:text-sm text-[#47516B] font-mono whitespace-nowrap print:text-black tabular-nums">{row.date}</td>
+                          <td className="px-3.5 py-3 text-xs sm:text-sm text-[#0A041A] font-bold print:text-black">{row.description}</td>
+                          <td className="px-3.5 py-3 text-xs sm:text-sm text-center text-[#DC2626] font-bold print:text-black font-mono tabular-nums" dir="ltr">
                             {row.credit > 0 ? row.credit.toLocaleString() : '-'}
                           </td>
-                          <td className="px-3.5 py-3 text-xs sm:text-sm text-center text-[#16A34A] font-bold print:text-black font-mono" dir="ltr">
+                          <td className="px-3.5 py-3 text-xs sm:text-sm text-center text-[#0F9D6E] font-bold print:text-black font-mono tabular-nums" dir="ltr">
                             {row.debit > 0 ? row.debit.toLocaleString() : '-'}
                           </td>
-                          <td className="px-3.5 py-3 text-xs sm:text-sm text-center font-bold print:text-black font-mono" dir="ltr">
-                            <span className={row.balance > 0 ? 'text-[#DC2626] print:text-black' : row.balance < 0 ? 'text-[#16A34A] print:text-black' : 'text-[#64748B] print:text-black'}>
+                          <td className="px-3.5 py-3 text-xs sm:text-sm text-center font-bold print:text-black font-mono tabular-nums" dir="ltr">
+                            <span className={row.balance > 0 ? 'text-[#DC2626] print:text-black' : row.balance < 0 ? 'text-[#0F9D6E] print:text-black' : 'text-[#47516B] print:text-black'}>
                               {Math.abs(row.balance).toLocaleString()} {row.balance > 0 ? 'دائن' : row.balance < 0 ? 'مدين' : ''}
                             </span>
                           </td>
@@ -867,7 +868,7 @@ export default function Suppliers() {
                                   const textMsg = `مرحباً،\nمرفق تفاصيل فاتورة المشتريات رقم: ${row.rawPurchase.id.slice(-6).toUpperCase()}\nبتاريخ: ${new Date(row.rawPurchase.date).toLocaleDateString('ar-EG')}\nالإجمالي: ${row.rawPurchase.total.toLocaleString()} ج.م\nالمدفوع: ${row.rawPurchase.paid.toLocaleString()} ج.م\nالمتبقي: ${(row.rawPurchase.total - row.rawPurchase.paid).toLocaleString()} ج.م`;
                                   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(textMsg)}`, '_blank');
                                 }}
-                                className="inline-block text-[#16A34A] hover:text-[#15803D] transition-colors p-1 cursor-pointer bg-transparent border-none"
+                                className="inline-block text-[#0F9D6E] hover:text-[#0D855C] transition-colors p-1 cursor-pointer bg-transparent border-none"
                                 title="مشاركة الفاتورة عبر واتساب"
                               >
                                 <Share2 className="w-4 h-4" />
@@ -878,7 +879,7 @@ export default function Suppliers() {
                       ))
                     ) : (
                       <tr>
-                        <td colSpan={6} className="px-3.5 py-8 text-center text-[#94A3B8] font-bold print:text-black">لا توجد حركات مسجلة للمورد</td>
+                        <td colSpan={6} className="px-3.5 py-8 text-center text-[#78839E] font-bold print:text-black">لا توجد حركات مسجلة للمورد</td>
                       </tr>
                     )}
                   </tbody>
@@ -886,8 +887,8 @@ export default function Suppliers() {
               </div>
             </div>
             
-            <div className="p-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end print:hidden">
-               <button onClick={() => setSelectedSupplierHistory(null)} className="px-6 py-2 bg-white border border-[#E2E8F0] text-[#1E293B] rounded-xl font-bold hover:bg-[#F1F5F9] transition-colors cursor-pointer text-sm shadow-xs">
+            <div className="p-4 border-t border-[#E1EAF8] dark:border-[#25203B] bg-[#F5F8FF] dark:bg-[#181429] flex justify-end print:hidden">
+               <button onClick={() => setSelectedSupplierHistory(null)} className="px-6 py-2 bg-white dark:bg-[#110E1E] border border-[#E1EAF8] dark:border-[#2E284A] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl font-bold hover:bg-[#EEF4FE] dark:hover:bg-[#201B36] transition-colors cursor-pointer text-sm shadow-xs">
                  إغلاق النافذة
                </button>
             </div>
@@ -897,35 +898,35 @@ export default function Suppliers() {
 
       {/* Add Supplier Modal */}
       {isAddSupplierModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A2332]/50 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="px-6 py-4 border-b border-[#E2E8F0] flex justify-between items-center">
-              <h3 className="text-lg font-bold text-[#1E293B]">{editingSupplier ? 'تعديل بيانات المورد' : 'إضافة مورد جديد'}</h3>
-              <button onClick={closeSupplierModal} className="text-[#94A3B8] hover:text-[#DC2626] cursor-pointer"><X className="w-5 h-5" /></button>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A041A]/65 backdrop-blur-sm p-4">
+          <div className="bg-white dark:bg-[#110E1E] border border-[#E1EAF8] dark:border-[#25203B] rounded-2xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="px-6 py-4 border-b border-[#E1EAF8] dark:border-[#25203B] bg-[#F5F8FF] dark:bg-[#181429] flex justify-between items-center">
+              <h3 className="text-lg font-extrabold text-[#0A041A] dark:text-[#F4F7FF]">{editingSupplier ? 'تعديل بيانات المورد' : 'إضافة مورد جديد'}</h3>
+              <button onClick={closeSupplierModal} className="text-[#78839E] hover:text-[#DC2626] cursor-pointer bg-transparent border-none"><X className="w-5 h-5" /></button>
             </div>
             <form onSubmit={handleAddSupplier} className="p-6 overflow-y-auto space-y-4">
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-[#475569]">اسم المورد المعتمد</label>
-                <input required type="text" value={newSupplier.name} onChange={e => setNewSupplier({...newSupplier, name: e.target.value})} className="w-full border border-[#E2E8F0] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#2563EB] focus:outline-none" />
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-[#47516B] dark:text-[#A1ABCA]">اسم المورد المعتمد</label>
+                <input required type="text" value={newSupplier.name} onChange={e => setNewSupplier({...newSupplier, name: e.target.value})} className="w-full border border-[#D4E1F5] dark:border-[#2E284A] bg-white dark:bg-[#181429] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none" />
               </div>
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-[#475569]">رقم هاتف المورد (اختياري)</label>
-                <input type="tel" value={newSupplier.phone} onChange={e => setNewSupplier({...newSupplier, phone: e.target.value})} className="w-full border border-[#E2E8F0] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#2563EB] focus:outline-none" dir="ltr" />
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-[#47516B] dark:text-[#A1ABCA]">رقم هاتف المورد (اختياري)</label>
+                <input type="tel" value={newSupplier.phone} onChange={e => setNewSupplier({...newSupplier, phone: e.target.value})} className="w-full border border-[#D4E1F5] dark:border-[#2E284A] bg-white dark:bg-[#181429] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none tabular-nums" dir="ltr" />
               </div>
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-[#475569]">الرصيد الافتتاحي (ج.م)</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-[#47516B] dark:text-[#A1ABCA]">الرصيد الافتتاحي (ج.م)</label>
                 <input 
                   type="number" 
                   placeholder="0"
                   value={newSupplier.balance} 
                   onChange={e => setNewSupplier({...newSupplier, balance: e.target.value === '' ? '' : Number(e.target.value)})} 
-                  className="w-full border border-[#E2E8F0] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#2563EB] focus:outline-none" 
+                  className="w-full border border-[#D4E1F5] dark:border-[#2E284A] bg-white dark:bg-[#181429] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none tabular-nums" 
                 />
-                <p className="text-[10px] text-[#94A3B8]">الموجب يعني أن للمورد مستحقات لديك سابقة.</p>
+                <p className="text-[10px] text-[#78839E] dark:text-[#A1ABCA]">الموجب يعني أن للمورد مستحقات لديك سابقة.</p>
               </div>
-              <div className="pt-4 flex justify-end gap-3 border-t border-[#E2E8F0] mt-6">
-                <button type="button" onClick={closeSupplierModal} className="px-4 py-2 text-sm font-bold text-[#475569] bg-[#F1F5F9] rounded-lg hover:bg-[#E2E8F0] cursor-pointer">إلغاء</button>
-                <button type="submit" className="px-4 py-2 text-sm font-bold text-white bg-[#2563EB] rounded-lg hover:bg-[#1D4ED8] cursor-pointer">{editingSupplier ? 'تحديث البيانات' : 'حفظ المورد'}</button>
+              <div className="pt-4 flex justify-end gap-3 border-t border-[#E1EAF8] dark:border-[#25203B] mt-6">
+                <button type="button" onClick={closeSupplierModal} className="px-4 py-2 text-sm font-bold text-[#47516B] dark:text-[#A1ABCA] bg-[#F5F8FF] dark:bg-[#181429] border border-[#E1EAF8] dark:border-[#2E284A] rounded-xl hover:bg-[#EEF4FE] dark:hover:bg-[#201B36] cursor-pointer">إلغاء</button>
+                <button type="submit" className="px-5 py-2 text-sm font-bold text-white bg-[#5496FA] rounded-xl hover:bg-[#3B82F6] cursor-pointer shadow-sm shadow-[#5496FA]/25">{editingSupplier ? 'تحديث البيانات' : 'حفظ المورد'}</button>
               </div>
             </form>
           </div>
@@ -934,35 +935,35 @@ export default function Suppliers() {
 
       {/* Purchase Modal (Supplies directly to inventory) */}
       {isPurchaseModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A2332]/50 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="px-6 py-4 border-b border-[#E2E8F0] flex justify-between items-center bg-[#F8FAFC]">
-              <div className="flex items-center gap-2 text-[#1E293B]">
-                <ShoppingCart className="w-5 h-5 text-[#10B981]" />
-                <h3 className="text-lg font-bold">تسجيل عملية شراء بضاعة</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A041A]/65 backdrop-blur-sm p-4">
+          <div className="bg-white dark:bg-[#110E1E] border border-[#E1EAF8] dark:border-[#25203B] rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="px-6 py-4 border-b border-[#E1EAF8] dark:border-[#25203B] flex justify-between items-center bg-[#F5F8FF] dark:bg-[#181429]">
+              <div className="flex items-center gap-2 text-[#0A041A] dark:text-[#F4F7FF]">
+                <ShoppingCart className="w-5 h-5 text-[#FAB55A]" />
+                <h3 className="text-lg font-extrabold">تسجيل عملية شراء بضاعة</h3>
               </div>
-              <button onClick={() => setIsPurchaseModalOpen(false)} className="text-[#94A3B8] hover:text-[#DC2626] cursor-pointer"><X className="w-5 h-5" /></button>
+              <button onClick={() => setIsPurchaseModalOpen(false)} className="text-[#78839E] hover:text-[#DC2626] cursor-pointer bg-transparent border-none"><X className="w-5 h-5" /></button>
             </div>
             
             <form onSubmit={handleCreatePurchase} className="p-6 overflow-y-auto space-y-6">
               
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-[#475569]">المورد</label>
-                <select required value={selectedSupplierId} onChange={e => setSelectedSupplierId(e.target.value)} className="w-full border border-[#E2E8F0] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#10B981] focus:outline-none bg-white">
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-[#47516B] dark:text-[#A1ABCA]">المورد</label>
+                <select required value={selectedSupplierId} onChange={e => setSelectedSupplierId(e.target.value)} className="w-full border border-[#D4E1F5] dark:border-[#2E284A] bg-white dark:bg-[#181429] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none">
                   <option value="">-- اختر المورد --</option>
                   {suppliers.map(s => <option key={s.id} value={s.id}>{s.name} ({s.phone})</option>)}
                 </select>
               </div>
 
               <div>
-                <h4 className="font-bold text-sm text-[#1E293B] mb-3">تفاصيل البضاعة الواردة (تُضاف للمخزون فوراً)</h4>
+                <h4 className="font-bold text-sm text-[#0A041A] dark:text-[#F4F7FF] mb-3">تفاصيل البضاعة الواردة (تُضاف للمخزون فوراً)</h4>
                 <div className="space-y-3">
                   {purchaseItems.map((item, idx) => (
-                    <div key={idx} className="flex flex-col gap-2 bg-[#F1F5F9] p-3 rounded-lg border border-[#E2E8F0]">
+                    <div key={idx} className="flex flex-col gap-2 bg-[#F5F8FF] dark:bg-[#181429] p-3.5 rounded-xl border border-[#E1EAF8] dark:border-[#25203B]">
                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-xs font-bold text-[#64748B]">الصنف #{idx + 1}</span>
+                          <span className="text-xs font-bold text-[#47516B] dark:text-[#A1ABCA]">الصنف #{idx + 1}</span>
                           <div className="flex items-center gap-3">
-                            <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#2563EB]">
+                            <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#2E74E8] dark:text-[#5496FA]">
                               <input type="checkbox" checked={item.isNew} onChange={(e) => {
                                 const newItems = [...purchaseItems];
                                 newItems[idx].isNew = e.target.checked;
@@ -976,7 +977,7 @@ export default function Suppliers() {
                                 onClick={() => {
                                   setPurchaseItems(purchaseItems.filter((_, i) => i !== idx));
                                 }}
-                                className="text-[#94A3B8] hover:text-[#DC2626] p-1 rounded hover:bg-[#FEE2E2] transition-colors"
+                                className="text-[#78839E] hover:text-[#DC2626] p-1 rounded hover:bg-red-500/10 transition-colors cursor-pointer bg-transparent border-none"
                                 title="حذف الصنف"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -995,7 +996,7 @@ export default function Suppliers() {
                                 newItems[idx].newName = e.target.value;
                                 setPurchaseItems(newItems);
                              }}
-                             className="w-full border border-[#E2E8F0] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#10B981] focus:outline-none bg-white"
+                             className="w-full border border-[#D4E1F5] dark:border-[#2E284A] rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none bg-white dark:bg-[#110E1E] text-[#0A041A] dark:text-[#F4F7FF]"
                            />
                            <input 
                              type="number" min="0" placeholder="سعر البيع للجمهور" required
@@ -1005,7 +1006,7 @@ export default function Suppliers() {
                                 newItems[idx].newSellPrice = Number(e.target.value);
                                 setPurchaseItems(newItems);
                              }}
-                             className="w-full border border-[#E2E8F0] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#10B981] focus:outline-none bg-white"
+                             className="w-full border border-[#D4E1F5] dark:border-[#2E284A] rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none bg-white dark:bg-[#110E1E] text-[#0A041A] dark:text-[#F4F7FF] tabular-nums"
                            />
                          </div>
                        ) : (
@@ -1027,7 +1028,7 @@ export default function Suppliers() {
                        
                        <div className="flex gap-2">
                          <div className="flex-1">
-                           <label className="text-[10px] text-[#64748B] block mb-1">الكمية الواردة</label>
+                           <label className="text-[10px] text-[#47516B] dark:text-[#A1ABCA] block mb-1">الكمية الواردة</label>
                            <input 
                              type="number" min="1" placeholder="الكمية" required
                              value={item.qty || ''}
@@ -1036,11 +1037,11 @@ export default function Suppliers() {
                                 newItems[idx].qty = Number(e.target.value);
                                 setPurchaseItems(newItems);
                              }}
-                             className="w-full border border-[#E2E8F0] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#10B981] focus:outline-none bg-white"
+                             className="w-full border border-[#D4E1F5] dark:border-[#2E284A] rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none bg-white dark:bg-[#110E1E] text-[#0A041A] dark:text-[#F4F7FF] tabular-nums"
                            />
                          </div>
                          <div className="flex-1">
-                           <label className="text-[10px] text-[#64748B] block mb-1">تكلفة الشراء للقطعة</label>
+                           <label className="text-[10px] text-[#47516B] dark:text-[#A1ABCA] block mb-1">تكلفة الشراء للقطعة</label>
                            <input 
                              type="number" min="0" placeholder="التكلفة" required
                              value={item.cost || ''}
@@ -1049,37 +1050,37 @@ export default function Suppliers() {
                                 newItems[idx].cost = Number(e.target.value);
                                 setPurchaseItems(newItems);
                              }}
-                             className="w-full border border-[#E2E8F0] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#10B981] focus:outline-none bg-white"
+                             className="w-full border border-[#D4E1F5] dark:border-[#2E284A] rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none bg-white dark:bg-[#110E1E] text-[#0A041A] dark:text-[#F4F7FF] tabular-nums"
                            />
                          </div>
                        </div>
                     </div>
                   ))}
-                  <button type="button" onClick={() => setPurchaseItems([...purchaseItems, { inventoryId: '', isNew: false, newName: '', newSellPrice: 0, qty: 1, cost: 0 }])} className="text-xs font-bold text-[#2563EB] hover:underline cursor-pointer">
+                  <button type="button" onClick={() => setPurchaseItems([...purchaseItems, { inventoryId: '', isNew: false, newName: '', newSellPrice: 0, qty: 1, cost: 0 }])} className="text-xs font-bold text-[#2E74E8] dark:text-[#5496FA] hover:underline cursor-pointer bg-transparent border-none">
                     + إضافة صنف آخر
                   </button>
                 </div>
               </div>
 
-              <div className="bg-[#F8FAFC] p-4 rounded-lg border border-[#E2E8F0]">
-                <div className="flex items-center justify-between font-bold text-[#1E293B] text-lg">
+              <div className="bg-[#F5F8FF] dark:bg-[#181429] p-4 rounded-xl border border-[#E1EAF8] dark:border-[#25203B]">
+                <div className="flex items-center justify-between font-extrabold text-[#0A041A] dark:text-[#F4F7FF] text-lg tabular-nums">
                   <span>إجمالي التكلفة:</span>
-                  <span>{purchaseItems.reduce((sum, item) => sum + (item.qty * item.cost), 0).toLocaleString()} <span className="text-sm">ج.م</span></span>
+                  <span className="text-[#2E74E8] dark:text-[#5496FA]">{purchaseItems.reduce((sum, item) => sum + (item.qty * item.cost), 0).toLocaleString()} <span className="text-sm">ج.م</span></span>
                 </div>
-                <div className="mt-4 pt-4 border-t border-[#E2E8F0]">
-                   <label className="text-xs font-bold text-[#475569] block mb-1">المبلغ المدفوع كاش للمورد (ج.م)</label>
+                <div className="mt-4 pt-4 border-t border-[#E1EAF8] dark:border-[#25203B]">
+                   <label className="text-xs font-bold text-[#47516B] dark:text-[#A1ABCA] block mb-1">المبلغ المدفوع كاش للمورد (ج.م)</label>
                    <input 
                      type="number" min="0" required
                      value={paidAmount} onChange={e => setPaidAmount(Number(e.target.value))}
-                     className="w-full md:w-1/2 border border-[#E2E8F0] rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[#10B981] focus:outline-none"
+                     className="w-full md:w-1/2 border border-[#D4E1F5] dark:border-[#2E284A] bg-white dark:bg-[#110E1E] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none tabular-nums"
                    />
-                   <p className="text-[10px] text-[#94A3B8] mt-1">الباقي سيُضاف تلقائياً إلى مديونية المورد في حساباته.</p>
+                   <p className="text-[10px] text-[#78839E] dark:text-[#A1ABCA] mt-1">الباقي سيُضاف تلقائياً إلى مديونية المورد في حساباته.</p>
                 </div>
               </div>
 
               <div className="pt-4 flex justify-end gap-3">
-                <button type="button" onClick={() => setIsPurchaseModalOpen(false)} className="px-6 py-2 text-sm font-bold text-[#475569] bg-[#F1F5F9] rounded-lg hover:bg-[#E2E8F0] cursor-pointer">إلغاء</button>
-                <button type="submit" className="px-6 py-2 text-sm font-bold text-white bg-[#10B981] rounded-lg hover:bg-[#059669] cursor-pointer">تأكيد الإدخال للمخزن</button>
+                <button type="button" onClick={() => setIsPurchaseModalOpen(false)} className="px-6 py-2.5 text-sm font-bold text-[#47516B] dark:text-[#A1ABCA] bg-[#F5F8FF] dark:bg-[#181429] border border-[#E1EAF8] dark:border-[#2E284A] rounded-xl hover:bg-[#EEF4FE] dark:hover:bg-[#201B36] cursor-pointer">إلغاء</button>
+                <button type="submit" className="px-6 py-2.5 text-sm font-bold text-white bg-[#5496FA] rounded-xl hover:bg-[#3B82F6] cursor-pointer shadow-sm shadow-[#5496FA]/25">تأكيد الإدخال للمخزن</button>
               </div>
             </form>
           </div>
@@ -1088,26 +1089,26 @@ export default function Suppliers() {
 
       {/* Supplier Payment Modal */}
       {paymentSupplier && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A2332]/50 backdrop-blur-sm p-4">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-sm overflow-hidden flex flex-col">
-            <div className="px-5 py-4 border-b border-[#E2E8F0] flex justify-between items-center bg-[#F8FAFC]">
-              <h3 className="font-bold text-lg text-[#1E293B] flex items-center gap-2">
-                <Banknote className="w-5 h-5 text-[#2563EB]" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A041A]/65 backdrop-blur-sm p-4">
+          <div className="bg-white dark:bg-[#110E1E] border border-[#E1EAF8] dark:border-[#25203B] rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden flex flex-col">
+            <div className="px-5 py-4 border-b border-[#E1EAF8] dark:border-[#25203B] flex justify-between items-center bg-[#F5F8FF] dark:bg-[#181429]">
+              <h3 className="font-extrabold text-lg text-[#0A041A] dark:text-[#F4F7FF] flex items-center gap-2">
+                <Banknote className="w-5 h-5 text-[#2E74E8] dark:text-[#5496FA]" />
                 سداد دفعة نقدية للمورد
               </h3>
-              <button onClick={() => setPaymentSupplier(null)} className="text-[#94A3B8] hover:text-[#DC2626] transition-colors cursor-pointer border-none bg-transparent">
+              <button onClick={() => setPaymentSupplier(null)} className="text-[#78839E] hover:text-[#DC2626] transition-colors cursor-pointer border-none bg-transparent">
                 <X className="w-5 h-5" />
               </button>
             </div>
             
             <form onSubmit={handlePaymentSupplier} className="p-5 space-y-4">
-              <div className="bg-[#EFF6FF] p-3 rounded-lg border border-[#BFDBFE]">
-                <p className="text-xs text-[#1D4ED8] font-bold mb-1">المورد: {paymentSupplier.name}</p>
-                <p className="text-sm text-[#1E3A8A] font-bold">المطلوب سداده: <span className="text-xl inline-block mr-1">{paymentSupplier.balance.toLocaleString()}</span> ج.م</p>
+              <div className="bg-[#EEF4FE] dark:bg-[#181429] p-3.5 rounded-xl border border-[#D4E1F5] dark:border-[#2E284A]">
+                <p className="text-xs text-[#2E74E8] dark:text-[#5496FA] font-bold mb-1">المورد: {paymentSupplier.name}</p>
+                <p className="text-sm text-[#0A041A] dark:text-[#F4F7FF] font-bold tabular-nums">المطلوب سداده: <span className="text-xl inline-block mr-1">{paymentSupplier.balance.toLocaleString()}</span> ج.م</p>
               </div>
 
-              <div className="space-y-1 mt-4">
-                <label className="text-sm font-bold text-[#475569]">المبلغ المسدد نقداً (ج.م)</label>
+              <div className="space-y-1.5 mt-4">
+                <label className="text-sm font-bold text-[#47516B] dark:text-[#A1ABCA]">المبلغ المسدد نقداً (ج.م)</label>
                 <div className="relative">
                   <input 
                     required 
@@ -1116,18 +1117,18 @@ export default function Suppliers() {
                     max={paymentSupplier.balance}
                     value={paymentAmount} 
                     onChange={e => setPaymentAmount(Number(e.target.value))} 
-                    className="w-full border border-[#E2E8F0] rounded-lg px-4 py-3 text-lg font-bold flex-1 text-left focus:ring-2 focus:ring-[#2563EB] focus:outline-none" 
+                    className="w-full border border-[#D4E1F5] dark:border-[#2E284A] bg-white dark:bg-[#181429] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl px-4 py-3 text-lg font-bold flex-1 text-left focus:ring-2 focus:ring-[#5496FA]/25 focus:border-[#5496FA] focus:outline-none tabular-nums" 
                     dir="ltr"
                   />
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[#94A3B8] font-bold pointer-events-none">ج.م</span>
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[#78839E] font-bold pointer-events-none">ج.م</span>
                 </div>
               </div>
 
               <div className="pt-4 flex justify-end gap-3 mt-2">
-                <button type="button" onClick={() => setPaymentSupplier(null)} className="px-4 py-2.5 text-sm font-bold text-[#475569] bg-[#F1F5F9] rounded-lg hover:bg-[#E2E8F0] cursor-pointer">
+                <button type="button" onClick={() => setPaymentSupplier(null)} className="px-4 py-2.5 text-sm font-bold text-[#47516B] dark:text-[#A1ABCA] bg-[#F5F8FF] dark:bg-[#181429] border border-[#E1EAF8] dark:border-[#2E284A] rounded-xl hover:bg-[#EEF4FE] dark:hover:bg-[#201B36] cursor-pointer">
                   إلغاء
                 </button>
-                <button type="submit" className="px-6 py-2.5 text-sm font-bold text-white bg-[#2563EB] rounded-lg hover:bg-[#1D4ED8] cursor-pointer shadow-sm">
+                <button type="submit" className="px-6 py-2.5 text-sm font-bold text-white bg-[#5496FA] rounded-xl hover:bg-[#3B82F6] cursor-pointer shadow-sm shadow-[#5496FA]/25">
                   تأكيد السداد
                 </button>
               </div>
@@ -1138,11 +1139,11 @@ export default function Suppliers() {
 
       {/* Printing Purchase Invoice Modal */}
       {printingPurchase && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/50 backdrop-blur-sm p-4 print:p-0 print:bg-transparent print:backdrop-blur-none print:items-start print:block print:static print:inset-auto">
-          <div className="bg-white rounded-xl shadow-xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh] print:max-h-none print:max-w-none print:w-full print:mx-0 print:h-auto print:shadow-none print:rounded-none print:border-none print:overflow-visible">
-            <div className="px-6 py-4 border-b border-[#E2E8F0] flex justify-between items-center bg-[#F8FAFC] print:hidden">
-              <h3 className="font-bold text-lg text-[#1E293B] flex items-center gap-2">
-                <Printer className="w-5 h-5 text-[#2563EB]" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0A041A]/70 backdrop-blur-sm p-4 print:p-0 print:bg-transparent print:backdrop-blur-none print:items-start print:block print:static print:inset-auto">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden flex flex-col max-h-[90vh] print:max-h-none print:max-w-none print:w-full print:mx-0 print:h-auto print:shadow-none print:rounded-none print:border-none print:overflow-visible">
+            <div className="px-6 py-4 border-b border-[#E1EAF8] dark:border-[#25203B] flex justify-between items-center bg-[#F5F8FF] dark:bg-[#181429] print:hidden">
+              <h3 className="font-extrabold text-lg text-[#0A041A] dark:text-[#F4F7FF] flex items-center gap-2">
+                <Printer className="w-5 h-5 text-[#2E74E8] dark:text-[#5496FA]" />
                 طباعة فاتورة المشتريات
               </h3>
               <div className="flex items-center gap-3">
@@ -1150,52 +1151,53 @@ export default function Suppliers() {
                     id="share-whatsapp-btn"
                     onClick={handleSharePurchaseWhatsApp}
                     disabled={isGeneratingImage}
-                    className="flex items-center gap-2 px-4 py-2 bg-[#16A34A] text-white rounded-lg font-bold hover:bg-[#15803D] transition-colors cursor-pointer border-none shadow-sm test-sm disabled:opacity-70"
+                    className="flex items-center gap-2 px-4 py-2 bg-[#0F9D6E] text-white rounded-xl font-bold hover:bg-[#0D855C] transition-colors cursor-pointer border-none shadow-sm text-xs sm:text-sm disabled:opacity-70"
                  >
                    {isGeneratingImage ? <Loader2 className="w-4 h-4 animate-spin" /> : <Share2 className="w-4 h-4" />}
                    مشاركة واتساب
                  </button>
-                 <button onClick={() => window.print()} className="flex items-center gap-2 px-4 py-2 bg-[#2563EB] text-white rounded-lg font-bold hover:bg-[#1D4ED8] transition-colors cursor-pointer border-none shadow-sm test-sm">
+                 <button onClick={() => window.print()} className="flex items-center gap-2 px-4 py-2 bg-[#5496FA] text-white rounded-xl font-bold hover:bg-[#3B82F6] transition-colors cursor-pointer border-none shadow-sm text-xs sm:text-sm">
                    <Printer className="w-4 h-4" /> الطباعة الآن
                  </button>
-                 <button onClick={() => setPrintingPurchase(null)} className="text-[#94A3B8] hover:text-[#DC2626] transition-colors cursor-pointer bg-transparent border-none">
+                 <button onClick={() => setPrintingPurchase(null)} className="text-[#78839E] hover:text-[#DC2626] transition-colors cursor-pointer bg-transparent border-none">
                    <X className="w-6 h-6" />
                  </button>
               </div>
             </div>
             
-            <div id="purchase-invoice-printable-area" className="p-8 overflow-y-auto space-y-8 print:overflow-visible print:px-4 print:py-8 bg-white relative">
-              <div className="mb-8 border-b-2 border-[#E2E8F0] pb-6">
+            {/* Printable Purchase Invoice - Always crisp white */}
+            <div id="purchase-invoice-printable-area" className="p-8 overflow-y-auto space-y-8 print:overflow-visible print:px-4 print:py-8 bg-white text-[#0A041A] relative">
+              <div className="mb-8 border-b-2 border-[#E1EAF8] pb-6">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 bg-white rounded-xl overflow-hidden flex items-center justify-center flex-shrink-0 shadow-sm border border-[#E2E8F0]">
+                    <div className="w-16 h-16 bg-white rounded-xl overflow-hidden flex items-center justify-center flex-shrink-0 shadow-sm border border-[#E1EAF8]">
                       <img src={businessProfile?.logo || '/logo.png'} alt="Logo" className="w-full h-full object-contain" />
                     </div>
                     <div>
-                      <h1 className="text-3xl font-bold text-[#1E293B]">{businessProfile?.name || 'اسم الشركة'}</h1>
-                      <p className="text-sm font-bold text-[#475569] mt-2" dir="ltr">{businessProfile?.phone}</p>
+                      <h1 className="text-3xl font-bold text-[#0A041A]">{businessProfile?.name || 'اسم الشركة'}</h1>
+                      <p className="text-sm font-bold text-[#47516B] mt-2 tabular-nums" dir="ltr">{businessProfile?.phone}</p>
                     </div>
                   </div>
                   <div className="text-left">
-                    <h2 className="text-4xl font-bold text-[#2563EB] mb-2 uppercase">فاتورة مشتريات</h2>
-                    <p className="text-sm font-bold text-[#475569]">
-                      رقم الفاتورة: <span className="text-[#1E293B] font-mono">#{printingPurchase.id.slice(-6).toUpperCase()}</span>
+                    <h2 className="text-4xl font-bold text-[#2E74E8] dark:text-[#5496FA] mb-2 uppercase">فاتورة مشتريات</h2>
+                    <p className="text-sm font-bold text-[#47516B] tabular-nums">
+                      رقم الفاتورة: <span className="text-[#0A041A] font-mono">#{printingPurchase.id.slice(-6).toUpperCase()}</span>
                     </p>
-                    <p className="text-sm font-bold text-[#475569] mt-1">
-                      التاريخ: <span className="text-[#1E293B] font-mono">{new Date(printingPurchase.date).toLocaleDateString('ar-EG')}</span>
+                    <p className="text-sm font-bold text-[#47516B] mt-1 tabular-nums">
+                      التاريخ: <span className="text-[#0A041A] font-mono">{new Date(printingPurchase.date).toLocaleDateString('ar-EG')}</span>
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-[#F8FAFC] p-4 rounded-xl border border-[#E2E8F0] print:border-none print:px-0">
-                <h3 className="text-sm font-bold text-[#94A3B8] mb-1">بيانات المورد</h3>
+              <div className="bg-[#F5F8FF] p-4 rounded-xl border border-[#E1EAF8] print:border-none print:px-0">
+                <h3 className="text-sm font-bold text-[#78839E] mb-1">بيانات المورد</h3>
                 {(() => {
                   const s = suppliers.find(su => su.id === printingPurchase.supplierId);
                   return (
                     <div>
-                      <p className="font-bold text-lg text-[#1E293B]">{s?.name || 'غير متوفر'}</p>
-                      <p className="text-sm font-bold text-[#64748B] mt-1 font-mono">تليفون: {s?.phone || '-'}</p>
+                      <p className="font-bold text-lg text-[#0A041A]">{s?.name || 'غير متوفر'}</p>
+                      <p className="text-sm font-bold text-[#47516B] mt-1 font-mono tabular-nums">تليفون: {s?.phone || '-'}</p>
                     </div>
                   );
                 })()}
@@ -1203,29 +1205,29 @@ export default function Suppliers() {
 
               <div className="mt-8">
                 <table className="w-full text-right border-collapse">
-                  <thead className="bg-[#F1F5F9] border-y-2 border-[#E2E8F0]">
+                  <thead className="bg-[#EEF4FE] border-y-2 border-[#E1EAF8]">
                     <tr>
-                      <th className="py-3 px-4 text-sm font-bold text-[#475569] print:text-black">م</th>
-                      <th className="py-3 px-4 text-sm font-bold text-[#475569] print:text-black">اسم الصنف والتفاصيل</th>
-                      <th className="py-3 px-4 text-sm font-bold text-[#475569] text-center print:text-black">الكمية</th>
-                      <th className="py-3 px-4 text-sm font-bold text-[#475569] text-center print:text-black">تكلفة الوحدة</th>
-                      <th className="py-3 px-4 text-sm font-bold text-[#475569] text-left print:text-black">الإجمالي</th>
+                      <th className="py-3 px-4 text-sm font-bold text-[#47516B] print:text-black">م</th>
+                      <th className="py-3 px-4 text-sm font-bold text-[#47516B] print:text-black">اسم الصنف والتفاصيل</th>
+                      <th className="py-3 px-4 text-sm font-bold text-[#47516B] text-center print:text-black">الكمية</th>
+                      <th className="py-3 px-4 text-sm font-bold text-[#47516B] text-center print:text-black">تكلفة الوحدة</th>
+                      <th className="py-3 px-4 text-sm font-bold text-[#47516B] text-left print:text-black">الإجمالي</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E8F0]">
+                  <tbody className="divide-y divide-[#E1EAF8]">
                     {printingPurchase.items.map((item: any, idx: number) => {
                       const invItem = inventory.find(i => i.id === item.itemId);
                       const unitPrice = item.price ?? item.unitPrice ?? 0;
                       return (
                         <tr key={idx}>
-                          <td className="py-4 px-4 text-sm text-[#64748B] font-bold print:text-black">{idx + 1}</td>
+                          <td className="py-4 px-4 text-sm text-[#47516B] font-bold print:text-black tabular-nums">{idx + 1}</td>
                           <td className="py-4 px-4 print:text-black">
-                            <span className="font-bold text-[#1E293B] block">{invItem ? invItem.name : 'صنف محذوف'}</span>
-                            {invItem && <span className="text-xs text-[#94A3B8] mt-1 font-mono">{invItem.code}</span>}
+                            <span className="font-bold text-[#0A041A] block">{invItem ? invItem.name : 'صنف محذوف'}</span>
+                            {invItem && <span className="text-xs text-[#78839E] mt-1 font-mono tabular-nums">{invItem.code}</span>}
                           </td>
-                          <td className="py-4 px-4 text-sm text-center font-bold text-[#475569] print:text-black" dir="ltr">{item.quantity}</td>
-                          <td className="py-4 px-4 text-sm text-center font-bold text-[#475569] print:text-black" dir="ltr">{unitPrice.toLocaleString()}</td>
-                          <td className="py-4 px-4 text-sm font-bold text-[#1E293B] text-left print:text-black" dir="ltr">{(item.quantity * unitPrice).toLocaleString()} ج.م</td>
+                          <td className="py-4 px-4 text-sm text-center font-bold text-[#47516B] print:text-black tabular-nums" dir="ltr">{item.quantity}</td>
+                          <td className="py-4 px-4 text-sm text-center font-bold text-[#47516B] print:text-black tabular-nums" dir="ltr">{unitPrice.toLocaleString()}</td>
+                          <td className="py-4 px-4 text-sm font-bold text-[#0A041A] text-left print:text-black tabular-nums" dir="ltr">{(item.quantity * unitPrice).toLocaleString()} ج.م</td>
                         </tr>
                       );
                     })}
@@ -1236,30 +1238,30 @@ export default function Suppliers() {
               <div className="mt-8 flex justify-end">
                 <div className="w-full max-w-sm space-y-3">
                   <div className="flex justify-between items-center text-lg">
-                    <span className="font-bold text-[#475569] print:text-black">الإجمالي النهائي:</span>
-                    <span className="font-bold text-2xl text-[#1E293B] print:text-black" dir="ltr">{printingPurchase.total.toLocaleString()} <span className="text-sm">ج.م</span></span>
+                    <span className="font-bold text-[#47516B] print:text-black">الإجمالي النهائي:</span>
+                    <span className="font-bold text-2xl text-[#0A041A] print:text-black tabular-nums" dir="ltr">{printingPurchase.total.toLocaleString()} <span className="text-sm">ج.م</span></span>
                   </div>
-                  <div className="flex justify-between items-center text-sm pt-3 border-t border-[#E2E8F0] print:border-black/20">
-                    <span className="font-bold text-[#16A34A] print:text-black">المبلغ المدفوع:</span>
-                    <span className="font-bold text-[#16A34A] print:text-black" dir="ltr">{printingPurchase.paid.toLocaleString()} ج.م</span>
+                  <div className="flex justify-between items-center text-sm pt-3 border-t border-[#E1EAF8] print:border-black/20">
+                    <span className="font-bold text-[#0F9D6E] print:text-black">المبلغ المدفوع:</span>
+                    <span className="font-bold text-[#0F9D6E] print:text-black tabular-nums" dir="ltr">{printingPurchase.paid.toLocaleString()} ج.م</span>
                   </div>
                   {printingPurchase.total - printingPurchase.paid > 0 && (
                      <div className="flex justify-between items-center text-sm pt-3">
                        <span className="font-bold text-[#DC2626] print:text-black">المبلغ المتبقي للآجل:</span>
-                       <span className="font-bold text-[#DC2626] print:text-black" dir="ltr">{(printingPurchase.total - printingPurchase.paid).toLocaleString()} ج.م</span>
+                       <span className="font-bold text-[#DC2626] print:text-black tabular-nums" dir="ltr">{(printingPurchase.total - printingPurchase.paid).toLocaleString()} ج.م</span>
                      </div>
                   )}
                 </div>
               </div>
 
-              <div className="mt-12 pt-8 border-t border-[#E2E8F0] flex justify-between text-xs font-bold text-[#94A3B8] print:text-black/50">
+              <div className="mt-12 pt-8 border-t border-[#E1EAF8] flex justify-between text-xs font-bold text-[#78839E] print:text-black/50">
                 <p>توقيع المستلم: ...............................</p>
                 <p>توقيع المورد: ...............................</p>
               </div>
             </div>
             
-            <div className="p-4 border-t border-[#E2E8F0] bg-[#F8FAFC] flex justify-end print:hidden">
-               <button onClick={() => setPrintingPurchase(null)} className="px-6 py-2.5 bg-white border border-[#E2E8F0] text-[#1E293B] rounded-xl font-bold hover:bg-[#F1F5F9] transition-colors cursor-pointer">
+            <div className="p-4 border-t border-[#E1EAF8] dark:border-[#25203B] bg-[#F5F8FF] dark:bg-[#181429] flex justify-end print:hidden">
+               <button onClick={() => setPrintingPurchase(null)} className="px-6 py-2.5 bg-white dark:bg-[#110E1E] border border-[#E1EAF8] dark:border-[#2E284A] text-[#0A041A] dark:text-[#F4F7FF] rounded-xl font-bold hover:bg-[#EEF4FE] dark:hover:bg-[#201B36] transition-colors cursor-pointer">
                  إغلاق النافذة
                </button>
             </div>
@@ -1278,7 +1280,7 @@ export default function Suppliers() {
         itemName={supplierToDelete?.name}
         itemDetails={
           supplierToDelete ? (
-            <div className="flex flex-col gap-1 mt-1 text-xs">
+            <div className="flex flex-col gap-1 mt-1 text-xs tabular-nums">
               <div>الهاتف: {supplierToDelete.phone || 'غير مسجل'}</div>
               <div>الرصيد المستحق: {supplierToDelete.balance.toLocaleString()} ج.م</div>
             </div>

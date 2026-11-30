@@ -78,13 +78,13 @@ export default function ProductSearchSelect({
   return (
     <div ref={wrapperRef} className="relative w-full">
       <div 
-        className={`relative flex items-center border rounded-lg bg-white transition-all ${
+        className={`relative flex items-center border rounded-xl bg-white dark:bg-[#181429] transition-all ${
           isOpen 
-            ? 'border-[#10B981] ring-2 ring-[#10B981]/20 shadow-sm' 
-            : 'border-[#E2E8F0] hover:border-[#CBD5E1]'
+            ? 'border-[#5496FA] ring-2 ring-[#5496FA]/25 shadow-sm' 
+            : 'border-[#D4E1F5] dark:border-[#2E284A] hover:border-[#5496FA]/60'
         }`}
       >
-        <Search className="w-4 h-4 text-[#94A3B8] absolute right-3 pointer-events-none" />
+        <Search className="w-4 h-4 text-[#78839E] dark:text-[#7781A3] absolute right-3 pointer-events-none" />
         
         <input
           type="text"
@@ -99,7 +99,7 @@ export default function ProductSearchSelect({
           }}
           onFocus={() => setIsOpen(true)}
           placeholder={placeholder}
-          className="w-full pr-9 pl-16 py-2 text-sm text-[#1E293B] placeholder-[#94A3B8] bg-transparent focus:outline-none rounded-lg"
+          className="w-full pr-9 pl-16 py-2 text-sm text-[#0A041A] dark:text-[#F4F7FF] placeholder-[#78839E] bg-transparent focus:outline-none rounded-xl"
         />
 
         <div className="absolute left-2 flex items-center gap-1">
@@ -107,7 +107,7 @@ export default function ProductSearchSelect({
             <button
               type="button"
               onClick={handleClear}
-              className="p-1 hover:bg-[#F1F5F9] rounded-full text-[#94A3B8] hover:text-[#DC2626] transition-colors cursor-pointer"
+              className="p-1 hover:bg-[#EEF4FE] dark:hover:bg-[#201B36] rounded-full text-[#78839E] hover:text-[#DC2626] transition-colors cursor-pointer"
               title="مسح الاختيار"
             >
               <X className="w-3.5 h-3.5" />
@@ -116,7 +116,7 @@ export default function ProductSearchSelect({
           <button
             type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="p-1 hover:bg-[#F1F5F9] rounded-full text-[#94A3B8] transition-colors cursor-pointer"
+            className="p-1 hover:bg-[#EEF4FE] dark:hover:bg-[#201B36] rounded-full text-[#78839E] transition-colors cursor-pointer"
           >
             <ChevronDown className={`w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
           </button>
@@ -124,7 +124,7 @@ export default function ProductSearchSelect({
       </div>
 
       {isOpen && (
-        <div className="absolute z-50 w-full mt-1 bg-white border border-[#E2E8F0] rounded-xl shadow-xl max-h-60 overflow-y-auto divide-y divide-[#F1F5F9] transition-all dir-rtl">
+        <div className="absolute z-50 w-full mt-1 bg-white dark:bg-[#110E1E] border border-[#D4E1F5] dark:border-[#25203B] rounded-xl shadow-xl max-h-60 overflow-y-auto divide-y divide-[#EEF4FE] dark:divide-[#25203B] transition-all dir-rtl">
           {filteredItems.length > 0 ? (
             filteredItems.map((item) => {
               const isSelected = item.id === value;
@@ -132,38 +132,38 @@ export default function ProductSearchSelect({
                 <div
                   key={item.id}
                   onClick={() => handleSelect(item)}
-                  className={`p-2.5 flex items-center justify-between cursor-pointer hover:bg-[#F0FDF4] transition-colors ${
-                    isSelected ? 'bg-[#ECFDF5]' : ''
+                  className={`p-2.5 flex items-center justify-between cursor-pointer hover:bg-[#EEF4FE] dark:hover:bg-[#181429] transition-colors ${
+                    isSelected ? 'bg-[#EEF4FE] dark:bg-[#181429]' : ''
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-7 h-7 rounded-lg bg-[#F1F5F9] flex items-center justify-center shrink-0 text-[#64748B]">
+                    <div className="w-7 h-7 rounded-lg bg-[#EEF4FE] dark:bg-[#181429] flex items-center justify-center shrink-0 text-[#2E74E8] dark:text-[#5496FA]">
                       <Package className="w-4 h-4" />
                     </div>
                     <div className="truncate">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-[#1E293B] truncate">{item.name}</span>
+                        <span className="text-sm font-bold text-[#0A041A] dark:text-[#F4F7FF] truncate">{item.name}</span>
                         {item.code && (
-                          <span className="text-[10px] font-mono bg-[#E2E8F0] text-[#475569] px-1.5 py-0.5 rounded">
+                          <span className="text-[10px] font-mono bg-[#EEF4FE] dark:bg-[#25203B] text-[#47516B] dark:text-[#A1ABCA] px-1.5 py-0.5 rounded tabular-nums">
                             {item.code}
                           </span>
                         )}
                       </div>
-                      <div className="text-xs text-[#64748B] flex items-center gap-3 mt-0.5">
+                      <div className="text-xs text-[#47516B] dark:text-[#A1ABCA] flex items-center gap-3 mt-0.5 tabular-nums">
                         {item.brand && <span>الماركة: {item.brand}</span>}
-                        <span>متوفر بالمخزن: <strong className={item.quantity > 0 ? 'text-[#059669]' : 'text-[#DC2626]'}>{item.quantity}</strong></span>
+                        <span>متوفر بالمخزن: <strong className={item.quantity > 0 ? 'text-[#0F9D6E] dark:text-emerald-400' : 'text-[#DC2626] dark:text-red-400'}>{item.quantity}</strong></span>
                         {item.purchasePrice > 0 && <span>آخر تكلفة: {item.purchasePrice.toLocaleString()} ج.م</span>}
                       </div>
                     </div>
                   </div>
                   {isSelected && (
-                    <Check className="w-4 h-4 text-[#10B981] shrink-0 mr-2" />
+                    <Check className="w-4 h-4 text-[#2E74E8] dark:text-[#5496FA] shrink-0 mr-2" />
                   )}
                 </div>
               );
             })
           ) : (
-            <div className="p-4 text-center text-sm text-[#64748B]">
+            <div className="p-4 text-center text-sm text-[#78839E] dark:text-[#7781A3]">
               لا يوجد صنف مطابق لـ "{searchTerm}"
             </div>
           )}
